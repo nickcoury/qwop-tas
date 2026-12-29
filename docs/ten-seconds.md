@@ -1,0 +1,43 @@
+# Can it be done in 10 seconds?
+
+Not with anything known so far. The runner has to cover about 988 units (98.8 m). In 10 s there are 300 steps, so he would
+need 3.3 units per step. The engine allows 2.
+
+| | Units per step | Time |
+|---|---|---|
+| Needed for 10 s | 3.29 | 10.0 s |
+| Engine cap, reached at once and held | 2.00 | 16.5 s |
+| Best single step in 13 million attempts | 1.83 | 18.0 s if held throughout |
+| Average cruise of the 19.233 s run | 1.75 | |
+
+So a 10 s run needs a new glitch: either one that moves him without velocity, or one that separates the timer from the
+physics. Both were looked for on 2026-12-29.
+
+## Moving without velocity
+
+Box2D pushes overlapping bodies apart directly, and that is not capped. `build/speed_limit` searches for it, starting from
+hundreds of states in real runs (the hurdle and track seams included) with torques up to 10^9.
+
+- Most travel from it in one step: 0.48 units, once. Over 8 steps: 0.68 in total. Over 60 steps: 0.91.
+- In the 19.233 s run it adds up to roughly zero.
+- Allowing torque signs that the help screen cannot produce did not help.
+
+## Separating the timer from the physics
+
+Tested in the real game:
+
+| Tried | Result |
+|---|---|
+| Frame times from 2 ms to 5 s | The timer and the physics always advance together. Frames over 0.25 s are cut to 0.25 s |
+| Restarting with R at any moment, including right after landing | Everything is rebuilt; only the high score survives |
+| The moment between landing and the end of the game | There is none: both happen in the same step |
+| Finishing after a fall, while the timer is stopped | Not counted |
+| Phone tilt | The game reads it and does nothing with it |
+| Touch controls | Same as the four keys |
+| 5,060 random actions (clicks, touches, keys, tilt, frame drops) in five kinds of state | Timer and physics only separate after a fall |
+
+## What would change this answer
+
+- Any way to clear the "fallen" flag, or to finish while it is set: the physics keeps running with the timer stopped.
+- Any way to put the left foot on the track past 100 m without moving the runner there.
+- A position correction that repeats every step. It would have to add about 1.3 units each time.

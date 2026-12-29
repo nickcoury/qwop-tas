@@ -50,7 +50,7 @@ rather than the same inputs. The published times grew from the seed runs in `app
 | `approaches/` | One folder per way of searching. Start a new one from `_template/` |
 | `tools/` | Check, trace and render runs; build the browser scripts |
 | `players/` | Generated browser scripts |
-| `docs/` | [Mechanics](docs/mechanics.md), [run format](docs/run-format.md), [findings and dead ends](docs/findings.md), [open ideas](docs/ideas.md) |
+| `docs/` | [Mechanics](docs/mechanics.md), [can it reach 10 s?](docs/ten-seconds.md), [run format](docs/run-format.md), [findings and dead ends](docs/findings.md), [open ideas](docs/ideas.md) |
 
 Approaches share nothing but the simulator and the [run format](docs/run-format.md), so each can use any language and be
 worked on separately.

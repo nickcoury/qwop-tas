@@ -17,6 +17,10 @@ $(TOOLS): $(B)/%: tools/%.cpp $(B)/sim.o sim/seq.h
 	$(CXX) $(SCALAR) -o $@ $< $(B)/sim.o
 $(B)/search: approaches/beam-search/search.cpp $(B)/batch.o sim/seq.h
 	$(CXX) $(FAST) -o $@ $< $(B)/batch.o
+$(B)/rolling: approaches/rolling-horizon/rolling.cpp $(B)/batch.o sim/seq.h
+	$(CXX) $(FAST) -o $@ $< $(B)/batch.o
+$(B)/speed_limit: tools/speed_limit.cpp $(B)/sim.o sim/seq.h
+	$(CXX) $(SCALAR) -o $@ $< $(B)/sim.o
 $(B)/test_pause: tests/test_pause.cpp $(B)/sim.o
 	$(CXX) $(SCALAR) -o $@ $< $(B)/sim.o
 $(B)/test_batch: tests/test_batch.cpp $(B)/batch.o

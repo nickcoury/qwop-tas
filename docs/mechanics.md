@@ -6,7 +6,8 @@ Found by observing the game and confirmed by replaying runs in it. One physics u
 
 - The game updates 30 times a second. Each update advances the physics by 0.04 s and the timer by 1/30 s.
 - The finish screen shows the timer divided by 10, so 19.233 s appears as "1.9 seconds".
-- Each body moves at most 2 units per step, which is 6 m/s on the in-game timer. That puts a floor near 17 s on any run.
+- Each body moves at most 2 units per step, which is 6 m/s on the in-game timer. See [the 10-second question](ten-seconds.md)
+  for what that means for the best possible time.
 - Rotation is limited to a quarter turn per step.
 - Contacts depend on the order of Box2D's dynamic tree, so the simulator reproduces the tree too.
 

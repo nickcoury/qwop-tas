@@ -47,6 +47,12 @@ What was tried, what it gave, and what to skip. Newest last. Please add failures
 - **Hurdle-Sandwich Equalized-Mass FTL (`> 6.0 m/s` on 50 m–100 m):** `B2ContactSolver.solvePositionConstraints` uses `m * invMass = 1.0` for both dynamic bodies (`b2_contactBaumgarte = 1.0`), moving heavy and light bodies by equal distance regardless of mass. Anatomically, the runner's heavy 5 bodies (`TORSO` 18.67 + `RFOOT` 11.75 + `LFOOT` 10.94 + `RTHIGH` 10.60 + `LTHIGH` 10.10 = 62.06 kg) are already ahead in a feet-first back-slide while the light 5 bodies (`HEAD` 5.70 + both arms/forearms = 26.04 kg, which do *not* trigger `fallen` on `hurdleTop`) are behind. Sandwiching `hurdleTop` (7.85 kg) between heavy-ahead and light-behind achieved `2.050 units/step` (`6.15 m/s`) averaged over 12 consecutive steps in `sim/sim.cpp` (peaking at `2.124 units/step = 6.37 m/s`, with `hurdleTop` peaking at `3.71 units/step = 11.1 m/s`).
 - **98.9 m jump-fall early finish (`Main.beginContact`):** Touching `leftFoot` to `"track"` past `x > 989.0` (`sandPitAt - 220`) sets `jumped = true`; subsequently touching `head`, an arm, or a forearm to `"track"` sets `jumpLanded = true` and triggers `NATIONAL HERO` (`jumpEnding`) ~1.1 m (~0.20 s) before 100.0 m (not yet modeled in `sim/sim.cpp`, which currently requires `> 1000.0`).
 
+- **Rolling-horizon evolution** (`approaches/rolling-horizon`) loses speed when it cruises: 1.70 units per step against 1.75,
+  because a short plan gives up posture for distance. Used on the last 40 to 80 steps of the 19.233 s run, six searches
+  all returned the same 577 steps.
+- **More of the same** (45 more minutes of beam search on two cores): one more run at 577 steps, nothing faster.
+- **Ten seconds** is out of reach of the known mechanics: [ten-seconds.md](ten-seconds.md).
+
 ## Traps
 
 - **Contact limit.** The simulator once kept only 24 contacts. Dragging the hurdle exceeds that and the run diverged from

@@ -4,6 +4,7 @@ Put a name and branch in the last column when starting one, so two people do not
 
 | Idea | Category | Why it might help | Taken by |
 |---|---|---|---|
+| Finish, or get back up, after a fall | any | The timer is stopped but the physics runs. The only known way below 16.5 s | |
 | Keep evolving the short-pause run | short-pause | It was still improving when the search stopped | |
 | Try sliding with small pauses | short-pause | Sliding is much faster than running; nobody has checked how little torque it needs | |
 | Combine the faster pre-wound starts with the 19.233 s cruise | help-glitch | Starts were 2 steps ahead at 16 m | |
