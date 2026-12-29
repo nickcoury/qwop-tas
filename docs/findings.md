@@ -35,6 +35,9 @@ What was tried, what it gave, and what to skip. Newest last. Please add failures
 
 ## Dead ends
 
+- **Squeezing the hurdle from states he can reach.** Starting from 5,322 states near the hurdle in real runs, with legal torques
+  only, the best was 1.89 units in one step, 1.81 per step over 6 to 20 steps and 1.70 over 50. None beat the 2.0 cap, so
+  the 2.05 above needs a pose no run has reached yet.
 - Falling stops the clock and the physics carries on, but a finish after a fall is not counted.
 - Restarting with R clears all stored torque. Space does nothing during a run.
 - Opening and closing the help screen without a tick between adds nothing.
