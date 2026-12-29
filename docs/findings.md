@@ -33,6 +33,15 @@ What was tried, what it gave, and what to skip. Newest last. Please add failures
 - Falling stops the clock and the physics carries on, but a finish after a fall is not counted.
 - Restarting with R clears all stored torque. Space does nothing during a run.
 - Opening and closing the help screen without a tick between adds nothing.
+- **10-second barrier proof (full `QWOP.min.js` audit):** A 10.0 s (300-step) finish is mathematically unreachable in the unmodified game:
+  - `AppFixedTimestep` passes a fixed `frame_time = 1/30` (`timescale = 1`, immutable from inputs) to `Main.update(t)`. Every `m_world.step(0.04, 5, 5)` requires `firstClick && !pause` and increments `scoreTime += 1/30` unless `gameEnded` is already true (which permanently prevents `endGame()` from showing `NATIONAL HERO`). No timer-desync or mid-run `scoreTime = 0` exploit exists.
+  - Between 0 m and 50 m (`x = 2.5 -> 500`), only the 12 non-self-colliding runner bodies and 3 static floor tiles exist. Velocity integration clamps every body to `<= 2.0` units/step (`6.0 m/s`), `B2RevoluteJoint.solvePositionConstraints` strictly conserves system COM (`ΔX = 0`), and static floor contacts have `nr.x = 0` except at the 15 vertical tile seams (`x = 32k + 16`, `<= 24` units total). Thus 0 m to 50 m alone has a hard lower bound of `>= 237 steps` (`7.90 s`), or `>= 249 steps` (`8.30 s`) without seam clipping.
+
+## Unexploited mechanics found during the 10 s audit
+
+- **2D Vertical-Clamp Propulsion (breaks the `5.34 m/s` single-clamp ceiling):** Because `B2Island.solve` clamps Euclidean speed `sqrt(vx^2 + vy^2) <= 50`, whipping the head nearly vertically (`headV ≈ (-2, ±50)`) instead of horizontally (`(-50, 0)`) sacrifices almost no horizontal head momentum while pushing the remaining 97.38 kg toward `+50`, raising the cruise ceiling from `5.34 m/s` toward `~5.66 m/s`. Tick 324 of `19.233.txt` (`comVx = 45.11 = 5.41 m/s`, `headV = (-30, -40)`) already hit a partial version of this.
+- **Hurdle-Sandwich Equalized-Mass FTL (`> 6.0 m/s` on 50 m–100 m):** `B2ContactSolver.solvePositionConstraints` uses `m * invMass = 1.0` for both dynamic bodies, moving heavy and light bodies by equal distance regardless of mass. Sandwiching `hurdleTop` (7.85 kg) between heavy runner bodies ahead (`torso + thighs + calves`, 62 kg) and light bodies behind (`head + arms + feet`, 41 kg) achieved `2.050 units/step` (`6.15 m/s`) averaged over 12 consecutive steps in `sim/sim.cpp` (peaking at `2.124 units/step = 6.37 m/s`, with `hurdleTop` peaking at `3.71 units/step = 11.1 m/s`).
+- **98.9 m jump-fall early finish (`Main.beginContact`):** Touching `leftFoot` to `"track"` past `x > 989.0` (`sandPitAt - 220`) sets `jumped = true`; subsequently touching `head`, an arm, or a forearm to `"track"` sets `jumpLanded = true` and triggers `NATIONAL HERO` (`jumpEnding`) ~1.1 m (~0.20 s) before 100.0 m (not yet modeled in `sim/sim.cpp`, which currently requires `> 1000.0`).
 
 ## Traps
 

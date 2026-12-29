@@ -12,4 +12,6 @@ Put a name and branch in the last column when starting one, so two people do not
 | Sideways pushes from the seams between track tiles | any | Corrections there are not limited by friction | |
 | Reinforcement learning or trajectory optimisation from scratch | no-pause | 38.600 s may only be the best of one running style | |
 | Simulator for CPUs without AVX-512, or for GPUs | any | The fast stepper needs AVX-512 today | |
-| Break the 16.67 s (`b2_maxTranslation = 2.0`) speed-of-light barrier toward 10 s | help-glitch / any% | Audit position-correction (`solvePositionConstraints`), Baumgarte/TOI, NaN/Infinity overflow, timer/pause edge cases, and joint-separation teleports in `QWOP.min.js` | Antigravity |
+| Break the 16.67 s (`b2_maxTranslation = 2.0`) speed-of-light barrier toward 10 s | help-glitch / any% | Audit complete (10 s proven impossible; 3 new glitches found — see `docs/findings.md`) | Antigravity (done) |
+| 2D Vertical-Clamp Propulsion + Hurdle-Sandwich FTL search (sub-18 s / sub-17 s) | help-glitch | Whip head vertically (`headV ≈ (-2, ±50)`) to break 5.34 m/s toward 5.66 m/s, and sandwich `hurdleTop` after 50 m for `> 6.0 m/s` equalized-mass FTL | Antigravity (`approach/sub10-physics`) |
+| 98.9 m jump-fall early finish (`jumped` + head/arm touch) | any | Saves ~1.1 m (~0.20 s) by triggering `NATIONAL HERO` at 98.9 m instead of 100.0 m | |
