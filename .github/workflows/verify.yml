@@ -1,0 +1,12 @@
+name: verify
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  runs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: make -j2 test
+      - name: browser scripts match the runs
+        run: make players && git diff --exit-code players

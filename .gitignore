@@ -1,0 +1,9 @@
+build/
+work/
+__pycache__/
+*.pyc
+node_modules/
+# never commit the game or footage of it
+game/
+*.min.js
+recordings/
