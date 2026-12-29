@@ -19,8 +19,11 @@ What was tried, what it gave, and what to skip. Newest last. Please add failures
 | Valuing speed over position (`vw` 3 to 6) | 19.37 s |
 | Longer runs of the same | 19.30 s |
 | Restarting from leaders at random steps | 19.233 s |
+| Adjacent-tick Double-Pause 2D Vertical-Clamp Glide (`sub10-physics`, `not yet` verified) | **18.933 s** |
 
 - Both independent searches converged on the same physics: the runner ends up on his back, feet first (`torsoAngle ≈ -2.5`), sliding on `0.2`-friction thigh/calf geometry (vs `1.5`-friction feet) between single-step torque releases, and pushes the hurdle along.
+- **Breakthrough beyond `5.34 m/s` (Adjacent-Tick Double-Pause 2D Vertical-Clamp Glide):** Pairing a heavy whip pause on tick `t` (slamming `headV ≈ (-29, -41)` mostly vertically instead of horizontally!) with an **immediate counter-settle pause on tick `t+1`** (snapping `head.tq` back near `0` and lifting `torso` slightly airborne) creates a 12–15 tick zero-friction airborne glide at **`5.38–5.45 m/s`** on pure open track—sustained across ticks `120–540` of `18.933.txt` (peaking at `5.434 m/s` average over ticks `480–540`, `0.300 s` faster than `19.233.txt` while using *fewer* paused ticks: `42.9 h` vs `45.3 h`). Note that `18.933.txt` still has a slow `0–60` start (`84.7` vs `95.7` in `start_2_12.txt`), leaving `~0.20 s+` on the table right off the line.
+- **Hurdle-Kick 2-tick boost (`5.62 m/s` settled):** In controlled 2-tick probes off a reachable state right after vaulting `hurdleTop` (`htop-t = -1.4`), kicking backward off `hurdleTop` raised 6-tick settled `comVx` to **`46.81` (`5.618 m/s`)**.
 - Average speed settles near 87% of the engine's cap (`5.2–5.3 m/s`). Single-head-clamp reactionless propulsion has a mass-weighted ceiling near `5.34 m/s` (`(97.38 - 5.70) / 103.08 * 6.0 m/s`), because the `5.70 kg` head hits `-6 m/s` while the remaining `97.38 kg` hit `+6 m/s`.
 - High-altitude zero-ground flight (`noGround`) was tried in `headwhip-chrome` and peaked near `22.5 s`: vertical anti-gravity whips waste `0.7–1.0 m/s` of horizontal speed per climb, losing to low `0.2`-friction ground skimming.
 - Aggressive positive mid-flight nods (`+11k..+30k`) slam the head into the `+6 m/s` clamp and destroy forward momentum; progressive gentle nods (`+800..+6800`) preserve cruise speed.
