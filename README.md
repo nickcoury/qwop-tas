@@ -5,12 +5,12 @@ the unmodified game with ordinary key presses and clicks.
 
 | Category | In-game time | Real time spent paused |
 |---|---|---|
-| [Jump-fall, wins at about 98 m](runs/jump-fall) | **18.733 s**, and 18.567 s not yet verified | 30 hours |
-| [Help-screen glitch](runs/help-glitch) | **18.933 s**, and 18.767 s not yet verified | 43 hours (fast-forwarded in the replay) |
+| [Jump-fall, wins at about 98 m](runs/jump-fall) | **18.633 s**, and 18.567 s not yet verified | 29 hours |
+| [Help-screen glitch](runs/help-glitch) | **18.833 s**, and 18.767 s not yet verified | 30 hours (fast-forwarded in the replay) |
 | [Short pauses, 10 minutes at most](runs/short-pause) | **35.967 s** | 3.8 minutes |
 | [No pausing](runs/no-pause) | **38.600 s** | none |
 
-The 100 m times all finished in the real game on 2026-12-29. Full table: [runs/README.md](runs/README.md).
+All four finished in the real game on 2026-12-29. Full table: [runs/README.md](runs/README.md).
 [A drawing of the 19.233 s run](media/help-glitch-19.233-render.mp4) (simulated poses, not game footage).
 
 **The glitch:** the "?" help button freezes the clock and the physics, but the game keeps adding torque to the runner's
@@ -61,7 +61,8 @@ worked on separately.
 1. `build/check run.txt` must end in `LANDED`.
 2. Save it as `runs/<category>/<seconds>.txt`, with a `.json` beside it holding `approach`, `by` and `verified`.
 3. Run `make leaderboard players`, then `make test`.
-4. Play it in the real game. Until it finishes there, `verified` stays `not yet`.
+4. Play it in the real game. Until it finishes there, `verified` stays `not yet`. Then set `verified` and `verified_run`
+   (`make verify` prints the value). Add new files rather than renaming old ones, so earlier results stay in the archive.
 
 `short-pause` allows 18,000 paused ticks. Waiting on the "click to begin" screen is allowed in every category.
 `jump-fall` runs may end with the [98.9 m jump-fall](docs/mechanics.md), which wins on the game's own screen short of 100 m.

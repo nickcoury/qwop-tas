@@ -67,6 +67,9 @@ What was tried, what it gave, and what to skip. Newest last. Please add failures
 
 ## Traps
 
+- **Pauses before the first step.** Runs may hold keys on step 1 and pause before it. The players once let a tick pass after
+  "click to begin", so such runs fell within a second although the simulator was right. Fixed: keys go down first, then the
+  click and the help click happen with no tick between.
 - **Contact limit.** The simulator once kept only 24 contacts. Dragging the hurdle exceeds that and the run diverged from
   the game. The limit is now 44.
 - **Finish rule.** An early version accepted either foot, and a 19.30 s run then missed the finish in the real game.

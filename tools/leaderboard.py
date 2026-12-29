@@ -1,6 +1,6 @@
 """Replays every runs/<category>/<seconds>.txt in the simulator and writes runs/README.md.
 --check: write nothing, fail if a run does not finish at the time in its name or the table is stale."""
-import glob, json, os, subprocess, sys
+import glob, hashlib, json, os, subprocess, sys
 sys.path.insert(0, os.path.dirname(__file__))
 import runfile
 
@@ -22,6 +22,9 @@ for cat in sorted(d for d in os.listdir('runs') if os.path.isdir('runs/' + d)):
         if cat == 'short-pause' and ticks > 18000:
             bad.append(f'{f}: more than 10 minutes of pauses')
         meta = json.load(open(f[:-4] + '.json')) if os.path.exists(f[:-4] + '.json') else {}
+        fp = hashlib.sha256(open(f).read().strip().encode()).hexdigest()[:12]
+        if meta.get('verified', '').startswith('yes') and meta.get('verified_run') != fp:
+            bad.append(f'{f}: marked verified, but for a different run. If this one finished in the real game set "verified_run": "{fp}"')
         rows.append((end, ticks, f, meta))
     out += [f'## {cat}', '', '| Time | Steps | Paused | Real game | Approach | By | File |', '|---|---|---|---|---|---|---|']
     for end, ticks, f, m in sorted(rows, key=lambda r: r[:3]):

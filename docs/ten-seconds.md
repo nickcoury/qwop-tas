@@ -1,6 +1,7 @@
 # Can it be done in 10 seconds?
 
-Not with anything known so far. The runner has to cover about 988 units (98.8 m). In 10 s there are 300 steps, so he would
+Not with anything known so far. Two independent efforts reached that conclusion: the experiments below, and the code audit
+in [findings.md](findings.md). The runner has to cover about 988 units (98.8 m). In 10 s there are 300 steps, so he would
 need 3.3 units per step. The engine allows 2.
 
 | | Units per step | Time |
@@ -9,6 +10,8 @@ need 3.3 units per step. The engine allows 2.
 | Engine cap, reached at once and held | 2.00 | 16.5 s |
 | Best single step in 13 million attempts | 1.83 | 18.0 s if held throughout |
 | Average cruise of the 19.233 s run | 1.75 | |
+
+The 98.9 m jump-fall finish saves about 11 units, which moves the 2.00 row to about 16.3 s.
 
 So a 10 s run needs a new glitch: either one that moves him without velocity, or one that separates the timer from the
 physics. Both were looked for on 2026-12-29.
