@@ -38,12 +38,13 @@
   const held = {}, C = { q: 81, w: 87, o: 79, p: 80 }, press = a => { for (const k of 'qwop') { const on = a.includes(k); if (!!held[k] !== on) { held[k] = on; d.dispatchEvent(new w.KeyboardEvent(on ? 'keydown' : 'keyup', { key: k, code: 'Key' + k.toUpperCase(), keyCode: C[k], which: C[k], bubbles: true, cancelable: true })); } } };
   const x = () => G.torso._components.get('physicsBody').getPosition().x / 10, click = (X, Y) => { for (const t of ['mousedown', 'mouseup']) c.dispatchEvent(new w.MouseEvent(t, { clientX: X, clientY: Y, button: 0, bubbles: true, cancelable: true })); };
   const mc = new MessageChannel(); let wake; mc.port1.onmessage = () => wake(); const breathe = () => new Promise(r => { wake = r; mc.port2.postMessage(0); });
+  const frame = () => document.hidden ? breathe() : Promise.race([new Promise(requestAnimationFrame), new Promise(r => setTimeout(r, 200))]); // keeps going in a background tab
   const hb = G.head._components.get('physicsBody').body; let last = performance.now(), acc = 0, done = -1;
-  while (!G.gameEnded && T.frame < 1e9) { await new Promise(requestAnimationFrame); const n = performance.now(); acc = Math.min(acc + (n - last) * SPEED, 100); last = n;
+  while (!G.gameEnded && T.frame < 1e9) { await frame(); const n = performance.now(); acc = Math.min(acc + (n - last) * SPEED, 100); last = n;
     while (acc >= 1000 / 60 && !G.gameEnded) { acc -= 1000 / 60; const u = Math.round(G.scoreTime * 30); press(KEYS[+(seq[u] || 0)]);
       if (u !== done) { done = u; const want = N.get(u); if (want) { // open help, count its ticks by watching the head's torque, close on the exact one
         const q0 = hb.m_torque, dd = -4 * (hb.m_sweep.a + .2), count = () => Math.round((hb.m_torque - q0) / dd); click(8, 12); let k = 0, y = performance.now();
-        while (k < want) { if (want - k > 24) T.frame += 14; T.adv(1); k = count(); if (performance.now() - y > 200) { hud.textContent = `${G.scoreTime.toFixed(2)} s   ${x().toFixed(1)} m   help screen open: tick ${k} / ${want}`; await breathe(); await new Promise(r => setTimeout(r, 0)); y = performance.now(); } }
+        while (k < want) { if (want - k > 24) T.frame += 14; T.adv(1); k = count(); if (performance.now() - y > 200) { hud.textContent = `${G.scoreTime.toFixed(2)} s   ${x().toFixed(1)} m   help screen open: tick ${k} / ${want}`; await breathe(); y = performance.now(); } }
         click(320, 285); last = performance.now(); } }
       T.adv(1); }
     hud.textContent = `${G.scoreTime.toFixed(2)} s   ${x().toFixed(1)} m   ${KEYS[+(seq[Math.round(G.scoreTime * 30)] || 0)].toUpperCase()}`; }
