@@ -23,7 +23,7 @@ about 5.3 m/s; the engine caps every body at 6 m/s. Details: [docs/mechanics.md]
    - `*.player.js` plays the run.
    - `*.recorder.js` plays it and gives you an MP4 of the game's canvas.
 
-Start with `short-pause-35.967.player.js`, which takes about a minute. The 19.233 s run takes 10 to 20 minutes, because
+Start with `short-pause-35.967.player.js`, which takes about a minute. The 19.233 s run takes roughly 8 to 20 minutes, because
 all 4.9 million paused ticks really run. The scripts replace the page's clock and load the game into a frame. They read
 game state to time their inputs but never write to it. They also silence one sound-volume call that would slow the replay.
 
