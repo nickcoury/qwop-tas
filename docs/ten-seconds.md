@@ -32,7 +32,7 @@ Tested in the real game:
 | Restarting with R at any moment, including right after landing | Everything is rebuilt; only the high score survives |
 | The moment between landing and the end of the game | There is none: both happen in the same step |
 | Finishing after a fall, while the timer is stopped | Not counted |
-| Phone tilt | The game reads it and does nothing with it |
+| Phone tilt | The game reads it and does nothing with it under normal play[^tilt-egg] |
 | Touch controls | Same as the four keys |
 | 5,060 random actions (clicks, touches, keys, tilt, frame drops) in five kinds of state | Timer and physics only separate after a fall |
 
@@ -41,3 +41,5 @@ Tested in the real game:
 - Any way to clear the "fallen" flag, or to finish while it is set: the physics keeps running with the timer stopped.
 - Any way to put the left foot on the track past 100 m without moving the runner there.
 - A position correction that repeats every step. It would have to add about 1.3 units each time.
+
+[^tilt-egg]: Easter egg: if `score < -2.5` (torso behind `-25`, in front of the static block at `x ≈ -40`) and the phone orientation is flipped (`dot < -0.8`), `Main.update()` permanently inverts gravity to `(0, -10)` until `R` is pressed. The runner falls up into the sky with no further track contacts, so he can neither fall nor finish; useless for speed.
