@@ -94,12 +94,16 @@ struct World {
   bool fallen;
   int fallPart;
   bool landed;
+  bool jumped;  // left foot has touched down past 98.9 m
+  bool early;   // the win came from touching head or arm down after that (needs FINISH_ANY)
   int hips;
   R legx;
   void step(int act);
   void solve();
 };
 void initWorld(World& w);
+// false: only the left foot past 100 m finishes. true: the 98.9 m jump-fall also counts (env QWOP_FINISH=any).
+extern bool FINISH_ANY;
 void initConst();
 void setPre(int n);
 void initBatch();

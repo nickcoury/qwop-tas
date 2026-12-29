@@ -63,6 +63,8 @@ worked on separately.
 4. Play it in the real game. Until it finishes there, `verified` stays `not yet`.
 
 `short-pause` allows 18,000 paused ticks. Waiting on the "click to begin" screen is allowed in every category.
+`jump-fall` runs may end with the [98.9 m jump-fall](docs/mechanics.md), which wins on the game's own screen short of 100 m.
+Search and check them with `QWOP_FINISH=any` set.
 
 ## Licence
 

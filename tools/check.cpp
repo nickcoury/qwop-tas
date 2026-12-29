@@ -15,7 +15,7 @@ int main(int c, char** v) {
     w.step(q[i].a);
     if ((i + 1) % ev == 0 || i + 1 == q.size() || w.fallen || w.landed)
       printf("%zu %.17g %.17g tq%.17g nc%d%s%s\n", i + 1, w.b[TORSO].c.x, w.b[TORSO].a, w.b[HEAD].tq, w.nc,
-             w.fallen ? " FELL" : "", w.landed ? " LANDED" : "");
+             w.fallen ? " FELL" : "", w.landed ? (w.early ? " LANDED (98.9 m jump-fall)" : " LANDED") : "");
     if (w.fallen || w.landed) break;
   }
   return w.landed && !w.fallen ? 0 : 2;

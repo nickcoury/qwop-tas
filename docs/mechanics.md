@@ -15,6 +15,10 @@ Found by observing the game and confirmed by replaying runs in it. One physics u
 
 - Head, arms and forearms touching the track count as a fall. **The torso does not**, so he may slide on it.
 - **Only the left foot can finish**: it must make a new contact with the track beyond 100 m.
+- **The 98.9 m jump-fall.** A new left-foot contact beyond 989 units makes the game treat him as jumping. If his head or an
+  arm then touches the track, the game shows the same NATIONAL HERO screen, with the distance reached (for example 97.5 m).
+  Confirmed against the real game on 2026-12-29: the threshold is exactly 989.0, at the same contact point as the 1000.0
+  rule. The simulator accepts it only with `QWOP_FINISH=any`, so ordinary searches cannot drift into it.
 - If the foot lands before the head hits in the same step, it still counts as a finish.
 
 ## The help-screen glitch

@@ -6,6 +6,7 @@
 // starting pose below are values measured from the running game.
 #include "sim.h"
 #include "trig.h"
+#include <cstdlib>
 Shape SH[NB + 1];
 BodyC BC[NB + 1];
 JointC JC[12];
@@ -511,15 +512,19 @@ void World::solve() {
       int p = q.a == NB ? q.b : q.b == NB ? q.a : -1;
       if (p >= 0 && p < HTOP) {
         if (p == HEAD || p == RARM || p == LARM || p == RFORE || p == LFORE) {
-          if (!fallen) {
+          if (jumped && FINISH_ANY && !fallen) {
+            landed = early = true;
+          } else if (!fallen) {
             fallen = true;
             fallPart = p;
           }
         }
         legx = std::max(legx, b[p].c.x);
-        if (p == LFOOT && (q.a == NB || q.b == NB) && b[p].c.x > 990) {
+        if (p == LFOOT && (q.a == NB || q.b == NB) && b[p].c.x > 975 && !fallen) {
           XF f = xf(*this, q.type == 1 ? q.b : q.a, q.tile);
-          if (mulL(f, q.p[0].lp).x > 1000) landed = true;
+          R x = mulL(f, q.p[0].lp).x;
+          if (x > 989) jumped = true;
+          if (x > 1000) landed = true;
         }
       }
     }
@@ -961,7 +966,9 @@ void World::solve() {
     if (moved >> i & 1) query(*this, i);
   inv_dt0 = id;
 }
+bool FINISH_ANY = false;
 void initConst() {
+  if (const char* e = getenv("QWOP_FINISH")) FINISH_ANY = !strcmp(e, "any");
   R hx[NB] = {2.65, 1.35, 2.5, 1.95, 2.225, 1.35, 2.5, 1.85, 2.525, 1.75, 1.075, 3.275, .5375, 1.675},
     hy[NB] = {1, .725, .75, .75, .675, .675, .75, .625, 1, .55, 1.325, 1.425, 3.65, .3};
   for (int i = 0; i < NB; i++) {

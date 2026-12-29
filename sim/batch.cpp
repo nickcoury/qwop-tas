@@ -205,15 +205,19 @@ void step8(World** W, const int* act) {
       q.touching = q.n > 0;
       if (q.touching && !was && p < HTOP) {
         if (p == HEAD || p == RARM || p == LARM || p == RFORE || p == LFORE) {
-          if (!z.fallen) {
+          if (z.jumped && FINISH_ANY && !z.fallen) {
+            z.landed = z.early = true;
+          } else if (!z.fallen) {
             z.fallen = true;
             z.fallPart = p;
           }
         }
         z.legx = std::max(z.legx, b[p].c.x);
-        if (p == LFOOT && b[p].c.x > 990) {
+        if (p == LFOOT && b[p].c.x > 975 && !z.fallen) {
           XF f = xf(z, q.type == 1 ? q.b : q.a, q.tile);
-          if (mulL(f, q.p[0].lp).x > 1000) z.landed = true;
+          R x = mulL(f, q.p[0].lp).x;
+          if (x > 989) z.jumped = true;
+          if (x > 1000) z.landed = true;
         }
       }
       if (n != k) c[n] = q;
