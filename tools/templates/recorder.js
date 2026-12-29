@@ -57,14 +57,16 @@
     [...'qwop'].forEach((k, i) => { const on = keys.includes(k); g2.fillStyle = on ? '#ffd73c' : '#3a465a'; g2.fillRect(330 + i * 62, 820, 54, 54); g2.fillStyle = on ? '#111' : '#aab'; g2.font = 'bold 28px monospace'; g2.fillText(k.toUpperCase(), 348 + i * 62, 857); });
     g2.font = '22px monospace'; g2.fillStyle = '#ffd73c'; g2.fillText(note, 610, 848); g2.fillStyle = '#9fb0c8'; g2.font = '15px monospace'; g2.fillText('Picture above: real game canvas. This bar: overlay by the TAS script.', 610, 886); };
   const say = () => 'help-screen ticks so far: ' + banked.toLocaleString('en-US');
-  while (head() > -tick * (PRE - .5)) T.adv(1);
-  shot('intro screen'); cut.add(30); full.add(30);
-  for (const t of ['mousedown', 'mouseup']) { c.dispatchEvent(new w.MouseEvent(t, { clientX: 320, clientY: 285, button: 0, bubbles: true, cancelable: true })); T.adv(2); }
+
   { const g = G.app.app.audio.module.handles.h.__keys__; for (const k in g) Object.getPrototypeOf(g[k]).volume = function () { return this; }; }
   const held = {}, C = { q: 81, w: 87, o: 79, p: 80 }, press = a => { for (const k of 'qwop') { const on = a.includes(k); if (!!held[k] !== on) { held[k] = on; d.dispatchEvent(new w.KeyboardEvent(on ? 'keydown' : 'keyup', { key: k, code: 'Key' + k.toUpperCase(), keyCode: C[k], which: C[k], bubbles: true, cancelable: true })); } } };
   const x = () => G.torso._components.get('physicsBody').getPosition().x / 10, click = (X, Y) => { for (const t of ['mousedown', 'mouseup']) c.dispatchEvent(new w.MouseEvent(t, { clientX: X, clientY: Y, button: 0, bubbles: true, cancelable: true })); };
   const mc = new MessageChannel(); let wake; mc.port1.onmessage = () => wake(); const breathe = () => new Promise(r => { wake = r; mc.port2.postMessage(0); });
   const hb = G.head._components.get('physicsBody').body; let last = performance.now();
+  // Wind up on the intro screen, then hold the first keys, click "begin", and (if the run pauses before its first step) open help before any tick passes.
+  for (let n = 0, y = performance.now(); (n = Math.round(-head() / tick)) < PRE;) { if (PRE - n > 24) T.frame += 14; T.adv(1); if (performance.now() - y > 200) { hud.textContent = `intro screen: tick ${n} / ${PRE}`; await breathe(); y = performance.now(); } }
+  shot('intro screen'); cut.add(30); full.add(30);
+  press(KEYS[+seq[0]]); click(320, 285);
   let lu = -1, down = ''; const over = async () => { while (cut.enc.encodeQueueSize + full.enc.encodeQueueSize > 20) await sleep(10); };
   while (!G.gameEnded) { const u = Math.round(G.scoreTime * 30);
     if (u !== lu) { if (lu >= 0) { shot(say(), down); cut.add(1); full.add(1); } lu = u; down = KEYS[+(seq[u] || 0)]; press(down); const want = N.get(u) || 0;

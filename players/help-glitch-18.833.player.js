@@ -45,14 +45,18 @@ c4b2b5b3b4 0c82b420c3 514c060381 b2h50b5042 50b25b4c80 c24b82c076 b03d8748b2 c81
   const load = u => new Promise((r, j) => { const s = d.createElement('script'); s.src = u; s.onload = r; s.onerror = () => j(Error('could not load ' + u)); d.body.append(s); });
   await load('lib/howler.js'); await load('QWOP.min.js');
   const sleep = ms => new Promise(r => setTimeout(r, ms)); while (!(T.game && T.game.doneLoading)) { T.adv(1); await sleep(10); }
-  const G = T.game, head = () => G.head._components.get('physicsBody').body.m_torque, tick = 4 * 0.26448415835225099; while (head() > -tick * (PRE - .5)) T.adv(1);
-  const c = d.querySelector('canvas'); for (const t of ['mousedown', 'mouseup']) { c.dispatchEvent(new w.MouseEvent(t, { clientX: 320, clientY: 285, button: 0, bubbles: true, cancelable: true })); T.adv(2); }
+  const G = T.game, head = () => G.head._components.get('physicsBody').body.m_torque, tick = 4 * 0.26448415835225099;
+
+  const c = d.querySelector('canvas');
   { const g = G.app.app.audio.module.handles.h.__keys__; for (const k in g) Object.getPrototypeOf(g[k]).volume = function () { return this; }; } // sound only: with audio blocked, the sound library queues a volume change every tick and grinds to a halt
   const held = {}, C = { q: 81, w: 87, o: 79, p: 80 }, press = a => { for (const k of 'qwop') { const on = a.includes(k); if (!!held[k] !== on) { held[k] = on; d.dispatchEvent(new w.KeyboardEvent(on ? 'keydown' : 'keyup', { key: k, code: 'Key' + k.toUpperCase(), keyCode: C[k], which: C[k], bubbles: true, cancelable: true })); } } };
   const x = () => G.torso._components.get('physicsBody').getPosition().x / 10, click = (X, Y) => { for (const t of ['mousedown', 'mouseup']) c.dispatchEvent(new w.MouseEvent(t, { clientX: X, clientY: Y, button: 0, bubbles: true, cancelable: true })); };
   const mc = new MessageChannel(); let wake; mc.port1.onmessage = () => wake(); const breathe = () => new Promise(r => { wake = r; mc.port2.postMessage(0); });
   const frame = () => document.hidden ? breathe() : Promise.race([new Promise(requestAnimationFrame), new Promise(r => setTimeout(r, 200))]); // keeps going in a background tab
   const hb = G.head._components.get('physicsBody').body; let last = performance.now(), acc = 0, done = -1;
+  // Wind up on the intro screen, then hold the first keys, click "begin", and (if the run pauses before its first step) open help before any tick passes.
+  for (let n = 0, y = performance.now(); (n = Math.round(-head() / tick)) < PRE;) { if (PRE - n > 24) T.frame += 14; T.adv(1); if (performance.now() - y > 200) { hud.textContent = `intro screen: tick ${n} / ${PRE}`; await breathe(); y = performance.now(); } }
+  press(KEYS[+seq[0]]); click(320, 285);
   while (!G.gameEnded && T.frame < 1e9) { await frame(); const n = performance.now(); acc = Math.min(acc + (n - last) * SPEED, 100); last = n;
     while (acc >= 1000 / 60 && !G.gameEnded) { acc -= 1000 / 60; const u = Math.round(G.scoreTime * 30); press(KEYS[+(seq[u] || 0)]);
       if (u !== done) { done = u; const want = N.get(u); if (want) { // open help, count its ticks by watching the head's torque, close on the exact one
