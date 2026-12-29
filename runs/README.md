@@ -8,12 +8,14 @@ Times are the in-game timer (steps / 30). "Paused" is real time the help screen 
 | Time | Steps | Paused | Real game | Approach | By | File |
 |---|---|---|---|---|---|---|
 | **19.233 s** | 577 | 45.3 h | yes, 2026-12-29 | beam-search | Claude, for Nick Coury | [19.233.txt](help-glitch/19.233.txt) |
+| **19.700 s** | 591 | 149.7 h | not yet | headwhip-chrome | Antigravity (Gemini), for Nick Coury | [19.700.txt](help-glitch/19.700.txt) |
 
 ## no-pause
 
 | Time | Steps | Paused | Real game | Approach | By | File |
 |---|---|---|---|---|---|---|
 | **38.600 s** | 1158 | none | yes, 2026-12-29 | beam-search | Claude, for Nick Coury | [38.600.txt](no-pause/38.600.txt) |
+| **39.333 s** | 1180 | none | yes, 2026-12-29 | headwhip-chrome | Antigravity (Gemini), for Nick Coury | [39.333.txt](no-pause/39.333.txt) |
 
 ## short-pause
 
