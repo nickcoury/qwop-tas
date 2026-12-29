@@ -21,7 +21,7 @@ What was tried, what it gave, and what to skip. Newest last. Please add failures
 | Restarting from leaders at random steps | 19.233 s |
 | Adjacent-tick Double-Pause 2D Vertical-Clamp Glide (`sub10-physics`, verified in the real game) | 18.933 s |
 | `pre=250,000` Super-Start + Double-Pause 2D-Clamp Glide (`100 m` / `98.9 m jump-fall`) | 18.833 s / 18.633 s |
-| Seated-Upright Vertical-Neck evolution + continuous pause polish (`100 m` / `98.9 m jump-fall`) | **18.767 s / 18.567 s** |
+| Seated-Upright Vertical-Neck evolution + continuous pause polish (`100 m` / `98.9 m jump-fall`, verified in the real game) | **18.767 s / 18.567 s** |
 
 - Both independent searches converged on the same physics: the runner ends up on his back, feet first (`torsoAngle ≈ -2.5`), sliding on `0.2`-friction thigh/calf geometry (vs `1.5`-friction feet) between single-step torque releases, and pushes the hurdle along.
 - **Breakthrough beyond `5.34 m/s` (Adjacent-Tick Double-Pause 2D Vertical-Clamp Glide):** Pairing a heavy whip pause on tick `t` (slamming `headV ≈ (-29, -41)` mostly vertically instead of horizontally!) with an **immediate counter-settle pause on tick `t+1`** (snapping `head.tq` back near `0` and lifting `torso` slightly airborne) creates a 12–15 tick zero-friction airborne glide at **`5.38–5.45 m/s`** on pure open track. Combined with a `pre = 250,000` pre-wound start (`comX = 199.0` at tick 120, `comVx = 45.03`), this reached **`18.833 s` (`565` steps, strict `100 m`, `30.0 h` paused)** and **`18.633 s` (`559` steps, `98.9 m jump-fall`, `28.8 h` paused)** — `0.400–0.600 s` faster than `19.233 s` with ~35% fewer paused ticks.

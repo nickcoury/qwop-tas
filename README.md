@@ -5,8 +5,8 @@ the unmodified game with ordinary key presses and clicks.
 
 | Category | In-game time | Real time spent paused |
 |---|---|---|
-| [Jump-fall, wins at about 98 m](runs/jump-fall) | **18.633 s**, and 18.567 s not yet verified | 29 hours |
-| [Help-screen glitch](runs/help-glitch) | **18.833 s**, and 18.767 s not yet verified | 30 hours (fast-forwarded in the replay) |
+| [Jump-fall, wins at about 98 m](runs/jump-fall) | **18.567 s** | 30 hours |
+| [Help-screen glitch](runs/help-glitch) | **18.767 s** | 30 hours (fast-forwarded in the replay) |
 | [Short pauses, 10 minutes at most](runs/short-pause) | **35.967 s** | 3.8 minutes |
 | [No pausing](runs/no-pause) | **38.600 s** | none |
 
