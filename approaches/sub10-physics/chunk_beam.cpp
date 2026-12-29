@@ -440,7 +440,7 @@ int main(int argc, char** argv) {
             if (cvx > maxV) maxV = (float)cvx;
             if (stepD > maxSD) maxSD = (float)stepD;
             if (stepD > 1.82) sumFtl += (stepD - 1.82);
-            if (cvx > 44.5) sumVc += (cvx - 44.5);
+            if (cvx > 44.5) sumVc += (cvx - 44.5) + (cvx > 45.2 ? 3.0 * (cvx - 45.2) : 0.0);
             if (w.nc <= 2 && cvx > 43.0) sumAir += (cvx - 43.0);
             prevCx = cx;
 
@@ -462,7 +462,7 @@ int main(int argc, char** argv) {
           double sc = cx + vw * cvx - lam * (st.ticks + addTicks);
           if (vcw > 0.0) sc += vcw * sumVc;
           if (airw > 0.0) sc += airw * sumAir;
-          if (flatw > 0.0) sc -= flatw * fabs(an - (-2.85));
+          if (flatw > 0.0) sc -= flatw * fabs(an - (-1.95));
           if (ftlw > 0.0 && cx > 480.0) {
             double hdx = w.b[TORSO].c.x - w.b[HTOP].c.x;
             // Reward torso ahead of hurdleTop while hurdle stays right behind torso!
