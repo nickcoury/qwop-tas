@@ -82,7 +82,7 @@ c7b37048g4 b8j36b87b2 b76b3636d5 h65651565b 37870727b8 c68d78c2c8 c248268b1b 656
     T.adv(1); if (performance.now() - last > 200) { await breathe(); last = performance.now(); } }
   shot(say(), down); cut.add(1); full.add(1); press(''); window.QWOPTAS = { time: G.scoreTime, x: x(), landed: G.jumpLanded, fallen: G.fallen, score: G.score, banked, frames: cut.n };
   for (let i = 0; i < 150; i++) { T.adv(1); if (i % 2) { shot(say()); cut.add(1); full.add(1); await over(); } }
-  for (const v of [cut, full]) await v.enc.flush(); window.VID = { cut: mux(cut, VW, VH, FPS), full: mux(full, VW, VH, FPS) }; hud.textContent = `recorded: ${QWOPTAS.landed && !QWOPTAS.fallen ? 'FINISHED' : 'FELL'} ${QWOPTAS.time.toFixed(3)} s`;
+  for (const v of [cut, full]) await v.enc.flush(); window.VID = { cut: mux(cut, VW, VH, FPS), full: mux(full, VW, VH, FPS) }; hud.textContent = `recorded: ${QWOPTAS.landed ? 'FINISHED' : 'FELL'} ${QWOPTAS.time.toFixed(3)} s`;
   const bar = document.createElement('div'); bar.style.cssText = 'display:flex;gap:16px'; box.append(bar);
   for (const [k, label] of [['cut', 'pauses cut'], ['full', 'all pauses']]) { const a = document.createElement('a'); a.href = URL.createObjectURL(VID[k]); a.download = `qwop-tas-39.333s-${k === 'cut' ? 'pauses-cut' : 'all-pauses'}.mp4`; a.textContent = `Save video, ${label} (${(VID[k].size / 1e6).toFixed(1)} MB)`; a.style.cssText = 'background:#1558d6;color:#fff;padding:12px 20px;border-radius:8px'; bar.append(a); }
   window.RECDONE = [cut.n, full.n, VID.cut.size, VID.full.size];

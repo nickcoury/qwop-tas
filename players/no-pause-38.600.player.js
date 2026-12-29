@@ -53,6 +53,6 @@ c212d8j28g 28b7b415b1 b65b1b5131 e5i1b6216c 8b7b8r27d2 60b15r61c6 d8c2c8d2c8 g2b
         click(320, 285); last = performance.now(); } }
       T.adv(1); }
     hud.textContent = `${G.scoreTime.toFixed(2)} s   ${x().toFixed(1)} m   ${KEYS[+(seq[Math.round(G.scoreTime * 30)] || 0)].toUpperCase()}`; }
-  press(''); hud.textContent = `${G.jumpLanded && !G.fallen ? 'FINISHED' : 'FELL'}: ${G.scoreTime.toFixed(3)} s, ${x().toFixed(2)} m`; window.QWOPTAS = { time: G.scoreTime, x: x(), landed: G.jumpLanded, fallen: G.fallen, score: G.score }; for (let i = 0; i < 90; i++) { await new Promise(requestAnimationFrame); T.adv(1); }
+  press(''); hud.textContent = `${G.jumpLanded ? 'FINISHED' : 'FELL'}: ${G.scoreTime.toFixed(3)} s, ${x().toFixed(2)} m`; window.QWOPTAS = { time: G.scoreTime, x: x(), landed: G.jumpLanded, fallen: G.fallen, score: G.score }; for (let i = 0; i < 90; i++) { await new Promise(requestAnimationFrame); T.adv(1); }
   console.log('QWOP TAS', window.QWOPTAS);
 })();

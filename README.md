@@ -5,11 +5,12 @@ the unmodified game with ordinary key presses and clicks.
 
 | Category | In-game time | Real time spent paused |
 |---|---|---|
-| [Help-screen glitch](runs/help-glitch) | **19.233 s** | 45 hours (fast-forwarded in the replay) |
+| [Jump-fall, wins at about 98 m](runs/jump-fall) | **18.733 s** (not yet verified) | 42 hours |
+| [Help-screen glitch](runs/help-glitch) | **18.933 s** | 43 hours (fast-forwarded in the replay) |
 | [Short pauses, 10 minutes at most](runs/short-pause) | **35.967 s** | 3.8 minutes |
 | [No pausing](runs/no-pause) | **38.600 s** | none |
 
-All three finished in the real game on 2026-12-29. Full table: [runs/README.md](runs/README.md).
+The 100 m times all finished in the real game on 2026-12-29. Full table: [runs/README.md](runs/README.md).
 [A drawing of the 19.233 s run](media/help-glitch-19.233-render.mp4) (simulated poses, not game footage).
 
 **The glitch:** the "?" help button freezes the clock and the physics, but the game keeps adding torque to the runner's

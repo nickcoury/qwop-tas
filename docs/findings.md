@@ -19,7 +19,7 @@ What was tried, what it gave, and what to skip. Newest last. Please add failures
 | Valuing speed over position (`vw` 3 to 6) | 19.37 s |
 | Longer runs of the same | 19.30 s |
 | Restarting from leaders at random steps | 19.233 s |
-| Adjacent-tick Double-Pause 2D Vertical-Clamp Glide (`sub10-physics`) | 18.933 s |
+| Adjacent-tick Double-Pause 2D Vertical-Clamp Glide (`sub10-physics`, verified in the real game) | 18.933 s |
 | `pre=250,000` Super-Start + Double-Pause 2D-Clamp Glide (`100 m` / `98.9 m jump-fall`) | **18.833 s / 18.633 s** |
 
 - Both independent searches converged on the same physics: the runner ends up on his back, feet first (`torsoAngle ≈ -2.5`), sliding on `0.2`-friction thigh/calf geometry (vs `1.5`-friction feet) between single-step torque releases, and pushes the hurdle along.
