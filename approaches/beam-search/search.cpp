@@ -246,6 +246,13 @@ int main(int c, char** v) {
   if (pl > 0 || VB > 0) loadLib(AS_("lib", "none"), A("q", .15), A("cap", 6000), A("vcap", 6000), HZ);
   if (L.f.empty()) pl = 0;
   if (VL.f.empty()) VB = 0;
+  const double dir = goal < 0 ? -1 : 1;
+  string ks = AS_("keys", "");  // allowed key states, e.g. 01 = nothing or Q
+  auto kmap = [&](array<uint8_t, 12>& z) {
+    if (!ks.empty())
+      for (auto& a : z)
+        if (ks.find(char('0' + a)) == string::npos) a = ks[a % ks.size()] - '0';
+  };
   setPre(PRE);
   vector<Log> lg;
   lg.reserve(4000000);
@@ -365,6 +372,7 @@ int main(int c, char** v) {
           ptt = 0;
           pn = (int)exp(r.u() * log(nmax));
         }
+        kmap(q);
         jobs.push_back({i, q, (uint8_t)po, pn, ptt});
       }
     }
@@ -406,7 +414,7 @@ int main(int c, char** v) {
               P[l] = 0;
               continue;
             }
-            if (goal == 1000 ? w.landed : w.b[TORSO].c.x >= goal) {
+            if (goal == 1000 ? w.landed : dir > 0 ? w.b[TORSO].c.x >= goal : w.b[TORSO].c.x <= goal) {
               if (w.t < fT) {
                 fT = w.t;
                 fV = w.b[TORSO].v.x / 10;
@@ -431,7 +439,7 @@ int main(int c, char** v) {
           double x, vx;
           com(w, x, vx);
           double an = w.b[TORSO].a, ta = w.b[HEAD].tq, y = w.b[TORSO].c.y;
-          q.sc = x + vw * vx - lean * 10 * max(0.0, fabs(an - a0) - .35) - yw * max(0.0, y) -
+          q.sc = dir * (x + vw * vx) - lean * 10 * max(0.0, fabs(an - a0) - .35) - yw * max(0.0, y) -
                  tw * max(0.0, fabs(ta - tz) - slack) - lam * tk + arot * an + ah * max(0.0, -y);
           if (bal > 0) {
             double my = 0, mvy = 0, mm = 0;
@@ -443,7 +451,7 @@ int main(int c, char** v) {
             my /= mm;
             mvy /= mm;
             double h = max(0.0, 2 - my), up = -mvy, tf = (up + sqrt(up * up + 20 * h)) / 10;
-            q.sc += bal * vx * min(tf, tfc);
+            q.sc += bal * dir * vx * min(tf, tfc);
           }
           int f = (int)floor((w.b[LFOOT].c.x - w.b[RFOOT].c.x) / 3.0),
               fy = (int)floor((w.b[LFOOT].c.y - w.b[RFOOT].c.y) / 3.0);

@@ -122,6 +122,7 @@ struct SC {
   R im, iI;
 };
 static inline bool simple(const World& w) {
+  if (w.b[TORSO].c.x < -12) return false;  // behind the start: scalar path only
   if (w.b[HTOP].awake || w.b[HBASE].awake) return false;
   for (int k = 0; k < w.nc; k++)
     if (w.c[k].a >= HTOP && w.c[k].a < NB || w.c[k].b == HTOP) return false;
@@ -175,7 +176,8 @@ void step8(World** W, const int* act) {
       j[7].lo = -1.5;
       j[7].hi = .5;
     }
-    if (b[TORSO].c.x > 14 + 32.0 * z.base) shift(z);
+    if (b[TORSO].c.y >= -5 && b[TORSO].c.x > 14 + 32.0 * z.base) shift(z);
+    if (b[TORSO].c.y >= -5 && b[TORSO].c.x < 14 + 32.0 * (z.base - 1)) shift(z, -1);
     b[HEAD].tq += -4 * (b[HEAD].a + .2);
     int n = 0, tc[MAXC], nt = 0;
     Contact* c = z.c;

@@ -402,10 +402,10 @@ static void query(World& w, int L) {
     }
   }
 }
-static void shift(World& w) {
-  w.base++;
+static void shift(World& w, int d = 1) {
+  w.base += d;
   for (int k = 0; k < w.nc; k++)
-    if (w.c[k].a == NB || w.c[k].b == NB) w.c[k].tile++;
+    if (w.c[k].a == NB || w.c[k].b == NB) w.c[k].tile += d;
   for (int q = 0; q < 3; q++) {
     double x = 32.0 * (w.base - 1 + q);
     tremove(w, 15 + q);
@@ -438,10 +438,18 @@ void World::step(int act) {
     j[7].lo = -1.5;
     j[7].hi = .5;
   }
-  if (!NOSH && b[TORSO].c.x > 14 + 32.0 * base) shift(*this);
+  const bool cam =
+      b[TORSO].c.y >= -5;  // the camera, and with it the track, stops following while he is higher than this
+  if (!NOSH && cam && b[TORSO].c.x > 14 + 32.0 * base) shift(*this);
+  if (!NOSH && cam && b[TORSO].c.x < 14 + 32.0 * (base - 1)) shift(*this, -1);
   b[HEAD].tq += -4 * (b[HEAD].a + .2);
   solve();
   t++;
+  // The wall behind the start (x -46.27..-33.72, top at y -5.37) is not simulated: stop the run before anything touches
+  // it.
+  if (b[TORSO].c.x < -12 && b[TORSO].c.x > -70)
+    for (int i = 0; i < HTOP; i++)
+      if (b[i].tlo.x < -33.7 && b[i].thi.x > -46.3 && b[i].thi.y > -5.4) fallen = true;
 }
 
 void World::solve() {
@@ -1075,10 +1083,33 @@ void initConst() {
   for (int i = 0; i < NB; i++) BC[i] = {M[i][0], M[i][1], M[i][2], M[i][3]};
 }
 double TQ0 = 0;
+static bool RSTART = false;
+// n: ticks on the "click to begin" screen of a fresh page. -1: the run starts by pressing R (or space) instead.
 void setPre(int n) {
+  RSTART = n == -1;
   TQ0 = 0;
   for (int i = 0; i < n; i++) TQ0 += -4 * (0.06448415835225099 + .2);
 }
+// Dynamic tree after a restart with R: same boxes, different shape, so contacts are found in another order.
+static const int PAR_R[18] = {29, 32, 32, 34, 27, 30, 31, 34, 29, 25, 33, 27, 21, 21, 23, 22, 19, 20};
+static const TN TREE_R[17] = {
+    {{-48.105000000000004, -7.051802929095265}, {501.78000000000003, 12.44775}, -1, 19, 22},
+    {{-16.105, 1.3025000000000002}, {501.78000000000003, 12.44775}, 18, 16, 20},
+    {{15.895, 1.3025000000000002}, {501.78000000000003, 12.44775}, 19, 17, 21},
+    {{498.21999999999997, 1.3025000000000002}, {501.78000000000003, 9.180000000000001}, 20, 13, 12},
+    {{-48.105000000000004, -7.051802929095265}, {7.685008603424892, 12.44775}, 18, 23, 15},
+    {{-46.37625, -7.051802929095265}, {7.685008603424892, 9.686250000000001}, 22, 14, 24},
+    {{-2.7556414758103345, -7.051802929095265}, {7.0746156938994895, 9.025944267033873}, 23, 25, 33},
+    {{-2.7556414758103345, -5.5327436499510085}, {7.0746156938994895, 9.025944267033873}, 24, 26, 9},
+    {{-2.7556414758103345, -5.5327436499510085}, {5.453159159562317, 9.025944267033873}, 25, 27, 28},
+    {{-0.7689923024779193, -5.5327436499510085}, {4.997299747138455, 1.7908401431594216}, 26, 11, 4},
+    {{-2.7556414758103345, -1.166098951882915}, {5.453159159562317, 9.025944267033873}, 26, 29, 30},
+    {{0.2834680209263867, -1.166098951882915}, {4.662974411510326, 4.8925201906997815}, 28, 8, 0},
+    {{-2.7556414758103345, 2.906292202234506}, {5.453159159562317, 9.025944267033873}, 28, 31, 5},
+    {{-2.7556414758103345, 2.906292202234506}, {4.029712179636573, 9.025540475388825}, 30, 6, 32},
+    {{-2.7556414758103345, 2.9783957346300105}, {2.362553657648263, 9.025540475388825}, 31, 2, 1},
+    {{-0.9879654129434807, -7.051802929095265}, {6.158152840954981, -0.8612694429610863}, 24, 10, 34},
+    {{-0.9879654129434807, -5.227734085771592}, {6.158152840954981, -0.8612694429610863}, 33, 7, 3}};
 void initWorld(World& w) {
   memset(&w, 0, sizeof w);
   static const R p[NB][3] = {{1.6120186135678773, 2.0615320561881516, 1.4849422964528027},
@@ -1119,6 +1150,11 @@ void initWorld(World& w) {
   w.b[HEAD].tq = TQ0;
   w.inv_dt0 = 0;
   memcpy(w.tn, T0, sizeof T0);
+  if (RSTART) {
+    for (int i = 0; i < 18; i++) w.tn[i].par = PAR_R[i];
+    memcpy(w.tn + 18, TREE_R, sizeof TREE_R);
+    w.inv_dt0 = 1.0 / .04;
+  }
   w.root = ROOT0;
   w.fre = -1;
   for (int i = 0; i < NB; i++) {
