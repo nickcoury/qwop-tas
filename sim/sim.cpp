@@ -235,8 +235,8 @@ static void refresh(World& w, int i, uint32_t& moved) {
 }
 static bool RSTART;
 static void add(World& w, int a, int b, int tile) {
-  // The body with the lower proxy number comes first in a contact. Pressing R renumbers them, so that every limb and the
-  // head (but not the torso) come before the hurdle top.
+  // The body with the lower proxy number comes first in a contact. Pressing R renumbers them, so that every limb and
+  // the head (but not the torso) come before the hurdle top.
   if (RSTART && a == HTOP && b < TORSO) std::swap(a, b);
   for (int k = 0; k < w.nc; k++) {
     Contact& c = w.c[k];
@@ -445,7 +445,8 @@ void World::step(int act) {
   const bool cam =
       b[TORSO].c.y >= -5;  // the camera, and with it the track, stops following while he is higher than this
   if (!NOSH && cam && b[TORSO].c.x > 14 + 32.0 * base) shift(*this);
-  if (!NOSH && cam && b[TORSO].c.x < 14 + 32.0 * (base - 1)) shift(*this, -1);
+  if (!NOSH && cam && base > -1 && b[TORSO].c.x < 14 + 32.0 * (base - 1))
+    shift(*this, -1);  // the camera stops at the wall, so there is no track left of x = -80
   b[HEAD].tq += -4 * (b[HEAD].a + .2);
   solve();
   t++;

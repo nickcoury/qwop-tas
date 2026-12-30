@@ -8,19 +8,19 @@ Times are the in-game timer (steps / 30). "Paused" is real time the help screen 
 
 | Time | Steps | Paused | Real game | Approach | By | File |
 |---|---|---|---|---|---|---|
-| **2.967 s** | 89 | 3.4 h | not yet | beam-search | Claude, for Nick Coury | [2.967.txt](10m/2.967.txt) |
+| **2.967 s** | 89 | 3.4 h | yes, 2026-12-29 | beam-search | Claude, for Nick Coury | [2.967.txt](10m/2.967.txt) |
 
 ## 10m-no-pause
 
 | Time | Steps | Paused | Real game | Approach | By | File |
 |---|---|---|---|---|---|---|
-| **6.900 s** | 207 | none | not yet | beam-search | Claude, for Nick Coury | [6.900.txt](10m-no-pause/6.900.txt) |
+| **6.900 s** | 207 | none | yes, 2026-12-29 | beam-search | Claude, for Nick Coury | [6.900.txt](10m-no-pause/6.900.txt) |
 
 ## backwards-100m
 
 | Time | Steps | Paused | Real game | Approach | By | File |
 |---|---|---|---|---|---|---|
-| **26.533 s** | 796 | 6.6 h | not yet | beam-search | Claude, for Nick Coury | [26.533.txt](backwards-100m/26.533.txt) |
+| **46.500 s** | 1395 | 6.8 h | not yet | beam-search | Claude, for Nick Coury | [46.500.txt](backwards-100m/46.500.txt) |
 
 ## help-glitch
 
@@ -44,31 +44,31 @@ Times are the in-game timer (steps / 30). "Paused" is real time the help screen 
 
 | Time | Steps | Paused | Real game | Approach | By | File |
 |---|---|---|---|---|---|---|
-| **1.333 s** | 40 | 1.3 h | not yet | beam-search | Claude, for Nick Coury | [1.333.txt](minus-3m/1.333.txt) |
+| **1.333 s** | 40 | 1.3 h | yes, 2026-12-29 | beam-search | Claude, for Nick Coury | [1.333.txt](minus-3m/1.333.txt) |
 
 ## minus-3m-no-pause
 
 | Time | Steps | Paused | Real game | Approach | By | File |
 |---|---|---|---|---|---|---|
-| **3.500 s** | 105 | none | not yet | beam-search | Claude, for Nick Coury | [3.500.txt](minus-3m-no-pause/3.500.txt) |
+| **3.500 s** | 105 | none | yes, 2026-12-29 | beam-search | Claude, for Nick Coury | [3.500.txt](minus-3m-no-pause/3.500.txt) |
 
 ## mouse-only
 
 | Time | Steps | Paused | Real game | Approach | By | File |
 |---|---|---|---|---|---|---|
-| **29.767 s** | 893 | 5.9 h | not yet | beam-search | Claude, for Nick Coury | [29.767.txt](mouse-only/29.767.txt) |
+| **29.767 s** | 893 | 5.9 h | yes, 2026-12-29 | beam-search | Claude, for Nick Coury | [29.767.txt](mouse-only/29.767.txt) |
 
 ## mouse-only-10m
 
 | Time | Steps | Paused | Real game | Approach | By | File |
 |---|---|---|---|---|---|---|
-| **3.133 s** | 94 | 2.5 h | not yet | beam-search | Claude, for Nick Coury | [3.133.txt](mouse-only-10m/3.133.txt) |
+| **3.133 s** | 94 | 2.5 h | yes, 2026-12-29 | beam-search | Claude, for Nick Coury | [3.133.txt](mouse-only-10m/3.133.txt) |
 
 ## no-pause
 
 | Time | Steps | Paused | Real game | Approach | By | File |
 |---|---|---|---|---|---|---|
-| **38.400 s** | 1152 | none | not yet | beam-search | Claude, for Nick Coury | [38.400.txt](no-pause/38.400.txt) |
+| **38.400 s** | 1152 | none | yes, 2026-12-29 | beam-search | Claude, for Nick Coury | [38.400.txt](no-pause/38.400.txt) |
 | **38.600 s** | 1158 | none | yes, 2026-12-29 | beam-search | Claude, for Nick Coury | [38.600.txt](no-pause/38.600.txt) |
 | **39.333 s** | 1180 | none | yes, 2026-12-29 | headwhip-chrome | Antigravity (Gemini), for Nick Coury | [39.333.txt](no-pause/39.333.txt) |
 

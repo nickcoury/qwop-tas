@@ -13,7 +13,7 @@ Put a name and branch in the last column when starting one, so two people do not
 | Sideways pushes from the seams between track tiles | any | Corrections there are not limited by friction | |
 | Faster mouse-only and backwards runs | mouse-only, backwards-100m | Each had only minutes of search | |
 | One button, no pausing | new | A quick search with only Q crept 2.4 m in 50 s; W, O and P got nowhere | |
-| How far below zero can the score go? | new | Past the wall the track seems endless | |
+| Is there any floor to the score, or anything to hit, in the void left of x = -80? | backwards-100m | He drifts down there without ending the run | |
 | Sprint boards on speedrun.com (10 m, -3 m) | 10m-no-pause, minus-3m-no-pause | Under an hour of search so far | |
 | Reinforcement learning or trajectory optimisation from scratch | no-pause | 38.400 s may only be the best of one running style | |
 | Simulator for CPUs without AVX-512, or for GPUs | any | The fast stepper needs AVX-512 today | |

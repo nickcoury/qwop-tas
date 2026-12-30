@@ -10,7 +10,7 @@ the unmodified game with ordinary key presses and clicks.
 | [Short pauses, 10 minutes at most](runs/short-pause) | **35.967 s** | 3.8 minutes |
 | [No pausing](runs/no-pause) | **38.400 s** | none |
 | [Mouse only, no keys pressed](runs/mouse-only) | **29.767 s** | 6 hours |
-| [100 m backwards](runs/backwards-100m) | **26.533 s** | 7 hours |
+| [100 m backwards](runs/backwards-100m), over the wall and off the edge of the world | **46.500 s** | 7 hours |
 
 | Sprint | With the glitch | No pausing |
 |---|---|---|

@@ -44,8 +44,11 @@ button and clicking to close it. Search: `build/search keys=0 pp=.7 nmax=12000`.
 
 - A static box stands behind the start: x -4.6 m to -3.4 m, its top about 1.6 body lengths up. It looks like the end of the
   world, and without a big jump the score cannot go much below -3 m.
-- With the glitch he can throw himself over it. The track tiles keep following him on the other side, so he can land and
-  carry on: 100 m backwards in 26.533 s. We know of no lower limit on the score.
+- With the glitch he can throw himself over it. The camera stops at the wall, and the track tiles stop with it: **the ground
+  ends at x = -80 (-8 m)**. Past that he falls out of the world. Nothing down there ends the run: the timer keeps going and he
+  still counts as up. Whipping his limbs against the speed cap even lets him steer while falling, so he can reach -100 m.
+- An earlier version of the simulator let the track follow him for ever and found "100 m backwards in 26.533 s". The real
+  game showed that was wrong.
 - While his torso is higher than y = -5 the camera stops following sideways, and with it the track tiles.
 
 ## Starting with R
