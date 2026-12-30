@@ -8,7 +8,7 @@
    Paused stretches are fast-forwarded. Total paused ticks: 4,887,214 (30 ticks = 1 s of real waiting). Expect about 17 min to replay.
    SPEED: 1 = normal, 0.25 = slow motion. */
 (async () => {
-  const SPEED = 1, PRE = 15, SUM = 840429780;
+  const SPEED = 1, PRE = 15, SUM = 840429780, GOAL = 0; // PRE -1: start with R. GOAL: stop at this many metres (0: run to the end)
   // step.ticks: gap (in steps) since the previous pause, then how many update ticks the help screen stays open; both base 62
   const PAUSES = `2.2uBu 1.10bd 3.50G 1.3Y 2.3ku 3.nvj 2.4Yy 2.1zek 1.5Qg 3.2o 2.7 A.O 4.Aj 1.M 3.75 2.A 2.1 2.Hl 2.1 1.7
 4.3VO 3.dPR 1.F36 2.2 2.n 3.MG 2.SOt 1.5UQ 2.W 2.Dp 2.9Y 3.1 2.F2 1.C 2.NZ 3.b 2.TND 1.9zE 2.2 2.U
@@ -59,15 +59,19 @@ b2b6b504b7 b23b67b348 b3c76b0b6b 82c12c8b7c 41b021b02e 10102d1271 b0b27e4105 b3b
   const hb = G.head._components.get('physicsBody').body; let last = performance.now(), acc = 0, done = -1;
   // Wind up on the intro screen, then hold the first keys, click "begin", and (if the run pauses before its first step) open help before any tick passes.
   for (let n = 0, y = performance.now(); (n = Math.round(-head() / tick)) < PRE;) { if (PRE - n > 24) T.frame += 14; T.adv(1); if (performance.now() - y > 200) { hud.textContent = `intro screen: tick ${n} / ${PRE}`; await breathe(); y = performance.now(); } }
-  press(KEYS[+seq[0]]); click(320, 285);
-  while (!G.gameEnded && T.frame < 1e9) { await frame(); const n = performance.now(); acc = Math.min(acc + (n - last) * SPEED, 100); last = n;
-    while (acc >= 1000 / 60 && !G.gameEnded) { acc -= 1000 / 60; const u = Math.round(G.scoreTime * 30); press(KEYS[+(seq[u] || 0)]);
+  if (PRE < 0) { // from a restart: begin, stand for a few ticks, hold the first keys, press R
+    click(320, 285); T.adv(40); press(KEYS[+seq[0]]);
+    for (const t of ['keydown', 'keyup']) d.dispatchEvent(new w.KeyboardEvent(t, { key: 'r', code: 'KeyR', keyCode: 82, which: 82, bubbles: true, cancelable: true }));
+  } else { press(KEYS[+seq[0]]); click(320, 285); }
+  const there = () => GOAL && Math.round(G.scoreTime * 30) > 0 && (GOAL > 0 ? x() >= GOAL : x() <= GOAL);
+  while (!G.gameEnded && !there() && T.frame < 1e9) { await frame(); const n = performance.now(); acc = Math.min(acc + (n - last) * SPEED, 100); last = n;
+    while (acc >= 1000 / 60 && !G.gameEnded && !there()) { acc -= 1000 / 60; const u = Math.round(G.scoreTime * 30); press(KEYS[+(seq[u] || 0)]);
       if (u !== done) { done = u; const want = N.get(u); if (want) { // open help, count its ticks by watching the head's torque, close on the exact one
         const q0 = hb.m_torque, dd = -4 * (hb.m_sweep.a + .2), count = () => Math.round((hb.m_torque - q0) / dd); click(8, 12); let k = 0, y = performance.now();
         while (k < want) { if (want - k > 24) T.frame += 14; T.adv(1); k = count(); if (performance.now() - y > 200) { hud.textContent = `${G.scoreTime.toFixed(2)} s   ${x().toFixed(1)} m   help screen open: tick ${k} / ${want}`; await breathe(); y = performance.now(); } }
         click(320, 285); last = performance.now(); } }
       T.adv(1); }
     hud.textContent = `${G.scoreTime.toFixed(2)} s   ${x().toFixed(1)} m   ${KEYS[+(seq[Math.round(G.scoreTime * 30)] || 0)].toUpperCase()}`; }
-  press(''); hud.textContent = `${G.jumpLanded ? 'FINISHED' : 'FELL'}: ${G.scoreTime.toFixed(3)} s, ${x().toFixed(2)} m`; window.QWOPTAS = { time: G.scoreTime, x: x(), landed: G.jumpLanded, fallen: G.fallen, score: G.score }; for (let i = 0; i < 90; i++) { await new Promise(requestAnimationFrame); T.adv(1); }
+  press(''); hud.textContent = `${G.jumpLanded || there() ? 'FINISHED' : 'FELL'}: ${G.scoreTime.toFixed(3)} s, ${x().toFixed(2)} m`; window.QWOPTAS = { time: G.scoreTime, x: x(), landed: G.jumpLanded, reached: !!there(), fallen: G.fallen, score: G.score }; for (let i = 0; i < 90; i++) { await new Promise(requestAnimationFrame); T.adv(1); }
   console.log('QWOP TAS', window.QWOPTAS);
 })();

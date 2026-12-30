@@ -7,7 +7,7 @@
    "all pauses" shows each opening of the help screen for a third of a second.
    The game's artwork belongs to Foddy.net: check you may publish a recording before you do. */
 (async () => {
-  const PRE = 0, SUM = 927318899;
+  const PRE = 0, SUM = 927318899, GOAL = 0; // PRE -1: start with R. GOAL: stop at this many metres (0: run to the end)
   const PAUSES = `1.HDk 1.7j4 1.c0q 2.RDw 1.fxP 2.DsE 2.KyZ 2.78n 1.11L 1.166R 1.FOg 1.F3 1.Zj 1.vSL 2.61a 2.1BKn 1.5vf 3.9h 7.bX 2.QIn
 1.5xI 1.Fu 2.14lE 1.3KW 1.Fl 1.GE 1.sUd 1.7gC 7.1z5 1.7F9 2.4Ef 2.HT3 1.73s 1.4d 2.63 1.DG 1.xD9 1.5dD 1.46 A.UE
 1.OO 1.gGM 1.7qv 8.IP 1.3pd 1.58L 2.4RR 1.MT 1.NIS 1.6LA 2.FD 1.Vf1 1.3B2 2.2h 1.CX 2.e1 1.cIu 1.9AI 1.1Z 7.sI
@@ -87,16 +87,20 @@ b672871615 2d5861c72b 8532b47252 6156575b2b 1630b10247 202541b512 b5b650`;
   // Wind up on the intro screen, then hold the first keys, click "begin", and (if the run pauses before its first step) open help before any tick passes.
   for (let n = 0, y = performance.now(); (n = Math.round(-head() / tick)) < PRE;) { if (PRE - n > 24) T.frame += 14; T.adv(1); if (performance.now() - y > 200) { hud.textContent = `intro screen: tick ${n} / ${PRE}`; await breathe(); y = performance.now(); } }
   shot('intro screen'); cut.add(30); full.add(30);
-  press(KEYS[+seq[0]]); click(320, 285);
+  if (PRE < 0) { // from a restart: begin, stand for a few ticks, hold the first keys, press R
+    click(320, 285); T.adv(40); press(KEYS[+seq[0]]);
+    for (const t of ['keydown', 'keyup']) d.dispatchEvent(new w.KeyboardEvent(t, { key: 'r', code: 'KeyR', keyCode: 82, which: 82, bubbles: true, cancelable: true }));
+  } else { press(KEYS[+seq[0]]); click(320, 285); }
+  const there = () => GOAL && Math.round(G.scoreTime * 30) > 0 && (GOAL > 0 ? x() >= GOAL : x() <= GOAL);
   let lu = -1, down = ''; const over = async () => { while (cut.enc.encodeQueueSize + full.enc.encodeQueueSize > 20) await sleep(10); };
-  while (!G.gameEnded) { const u = Math.round(G.scoreTime * 30);
+  while (!G.gameEnded && !there()) { const u = Math.round(G.scoreTime * 30);
     if (u !== lu) { if (lu >= 0) { shot(say(), down); cut.add(1); full.add(1); } lu = u; down = KEYS[+(seq[u] || 0)]; press(down); const want = N.get(u) || 0;
       if (want) { const q0 = hb.m_torque, dd = -4 * (hb.m_sweep.a + .2), count = () => Math.round((hb.m_torque - q0) / dd); click(8, 12); let k = 0, y = performance.now();
         while (k < want) { if (want - k > 24) T.frame += 14; T.adv(1); k = count(); if (performance.now() - y > 200) { hud.textContent = `${G.scoreTime.toFixed(2)} s  ${x().toFixed(1)} m  help tick ${k} / ${want}  total ${banked}`; await breathe(); y = performance.now(); } }
         if (k !== want) throw Error('overshoot at ' + u); shot('help open: ' + want.toLocaleString('en-US') + ' ticks (fast-forwarded)', down); full.add(11); banked += want; click(320, 285); }
       await over(); }
     T.adv(1); if (performance.now() - last > 200) { await breathe(); last = performance.now(); } }
-  shot(say(), down); cut.add(1); full.add(1); press(''); window.QWOPTAS = { time: G.scoreTime, x: x(), landed: G.jumpLanded, fallen: G.fallen, score: G.score, banked, frames: cut.n };
+  shot(say(), down); cut.add(1); full.add(1); press(''); window.QWOPTAS = { time: G.scoreTime, x: x(), landed: G.jumpLanded, reached: !!there(), fallen: G.fallen, score: G.score, banked, frames: cut.n };
   for (let i = 0; i < 150; i++) { T.adv(1); if (i % 2) { shot(say()); cut.add(1); full.add(1); await over(); } }
   for (const v of [cut, full]) await v.enc.flush(); window.VID = { cut: mux(cut, VW, VH, FPS), full: mux(full, VW, VH, FPS) }; hud.textContent = `recorded: ${QWOPTAS.landed ? 'FINISHED' : 'FELL'} ${QWOPTAS.time.toFixed(3)} s`;
   const bar = document.createElement('div'); bar.style.cssText = 'display:flex;gap:16px'; box.append(bar);

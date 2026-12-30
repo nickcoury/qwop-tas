@@ -13,7 +13,7 @@ def build(src, out, kind):
     keys = [e['rle'][i:i + 10] for i in range(0, len(e['rle']), 10)]
     minutes = max(1, round(e['ticks'] * .2 / 60000 + e['steps'] / 1800 + .5))
     text = open(f'{HERE}/templates/{kind}.js').read()
-    for k, v in dict(RUN=src, NAME=os.path.basename(src)[:-4], PRE=e['pre'], SUM=e['sum'], RLE=wrap(keys, 10),
+    for k, v in dict(RUN=src, NAME=os.path.basename(src)[:-4], PRE=e['pre'], GOAL=runfile.goal(src), SUM=e['sum'], RLE=wrap(keys, 10),
                      PAUSES=wrap(e['pauses'], 20), TICKS=f"{e['ticks']:,}", MIN=minutes).items():
         text = text.replace(f'__{k}__', str(v))
     open(out, 'w').write(text)

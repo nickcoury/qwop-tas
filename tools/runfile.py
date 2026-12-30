@@ -4,6 +4,13 @@ import itertools, re
 KEYS = ['', 'Q', 'W', 'O', 'P', 'Q+O', 'Q+P', 'W+O', 'W+P']
 B62 = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz'
 
+# Categories that end at a distance, in metres. Every other category runs to the win screen.
+GOALS = {'10m': 10, '10m-no-pause': 10, 'mouse-only-10m': 10, 'minus-3m': -3, 'minus-3m-no-pause': -3, 'backwards-100m': -100}
+
+
+def goal(path):
+    return GOALS.get(path.split('/')[-2], 0) if '/' in path else 0
+
 
 def read(path):
     """-> (pre, [(action, pause_ticks_before_this_step), ...])"""

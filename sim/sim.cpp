@@ -233,7 +233,11 @@ static void refresh(World& w, int i, uint32_t& moved) {
   b.fhi = {b.thi.x + ex, b.thi.y + ey};
   moved |= 1u << i;
 }
+static bool RSTART;
 static void add(World& w, int a, int b, int tile) {
+  // The body with the lower proxy number comes first in a contact. Pressing R renumbers them, so that every limb and the
+  // head (but not the torso) come before the hurdle top.
+  if (RSTART && a == HTOP && b < TORSO) std::swap(a, b);
   for (int k = 0; k < w.nc; k++) {
     Contact& c = w.c[k];
     if (c.tile == tile && ((c.a == a && c.b == b) || (c.a == b && c.b == a))) return;
@@ -1083,7 +1087,6 @@ void initConst() {
   for (int i = 0; i < NB; i++) BC[i] = {M[i][0], M[i][1], M[i][2], M[i][3]};
 }
 double TQ0 = 0;
-static bool RSTART = false;
 // n: ticks on the "click to begin" screen of a fresh page. -1: the run starts by pressing R (or space) instead.
 void setPre(int n) {
   RSTART = n == -1;
