@@ -47,4 +47,4 @@ Tested in the real game:
 - Any way to put the left foot on the track past 100 m without moving the runner there.
 - A position correction that repeats every step. It would have to add about 1.3 units each time.
 
-[^tilt-egg]: Easter egg: if `score < -2.5` (torso behind `-25`, in front of the static block at `x ≈ -40`) and the phone orientation is flipped (`dot < -0.8`), `Main.update()` permanently inverts gravity to `(0, -10)` until `R` is pressed. The runner falls up into the sky with no further track contacts, so he can neither fall nor finish; useless for speed.
+[^tilt-egg]: Easter egg: if `score < -2.5` (torso behind `-25`, in front of the static block at `x ≈ -40`) and the phone orientation is flipped (`dot < -0.8`), `Main.update()` permanently inverts gravity to `(0, -10)` until `R` is pressed. While downward-pushing whips can skim horizontally and wake sleeping `hurdleTop`/`hurdleBase` into buoyant `floorC = 0` FTL (`2.035 u/step` zero-whip, `129 / 300,000` multi-whip survivors), accelerating the combined `112.94 kg` caps multi-whip cruise at `1.799 u/step`, unable to repay the `~50`-step (`1.67 s`) `x = -25.5` detour.
