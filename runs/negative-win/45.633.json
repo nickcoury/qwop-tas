@@ -1,5 +1,7 @@
 {
   "approach": "beam-search",
   "by": "Claude, for Nick Coury",
-  "verified": "not yet"
+  "verified": "yes, 2026-12-29",
+  "verified_run": "ad5f9d4a8550",
+  "note": "Falls 1.7 m behind the start line; the win screen says 0 metres because the first contact had a single point"
 }

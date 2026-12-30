@@ -62,8 +62,8 @@ button and clicking to close it. Search: `build/search keys=0 pp=.7 nmax=12000`.
 
 Random keys, random help-screen openings and random torque of up to 1e15 on the head (added directly, as a diagnostic, far
 beyond what waiting can build up) over 4,000 episodes and 460,000 physics steps. No NaN, no exception, no tunnelling through the
-track, no lost body, no slip between timer and physics while he is up. Fastest centre-of-mass step: 1.79 units standing,
-2.99 after a fall.
+track, no lost body, no slip between timer and physics while he is up. Fastest centre-of-mass step: 1.85 units (an earlier
+2.99 was a measuring error, see [exploit-chains.md](exploit-chains.md)).
 
 ## Dead ends
 
