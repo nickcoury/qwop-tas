@@ -11,7 +11,11 @@ Put a name and branch in the last column when starting one, so two people do not
 | Optimise torque values continuously (for example CMA-ES over a fixed key sequence) | help-glitch | The beam picks pause lengths at random | |
 | Flights with little rotation between ground contacts | help-glitch | Limbs that exceed the speed cap lose momentum | |
 | Sideways pushes from the seams between track tiles | any | Corrections there are not limited by friction | |
-| Reinforcement learning or trajectory optimisation from scratch | no-pause | 38.600 s may only be the best of one running style | |
+| Faster mouse-only and backwards runs | mouse-only, backwards-100m | Each had only minutes of search | |
+| One button, no pausing | new | A quick search with only Q crept 2.4 m in 50 s; W, O and P got nowhere | |
+| How far below zero can the score go? | new | Past the wall the track seems endless | |
+| Sprint boards on speedrun.com (10 m, -3 m) | 10m-no-pause, minus-3m-no-pause | Under an hour of search so far | |
+| Reinforcement learning or trajectory optimisation from scratch | no-pause | 38.400 s may only be the best of one running style | |
 | Simulator for CPUs without AVX-512, or for GPUs | any | The fast stepper needs AVX-512 today | |
 | Break the 16.67 s (`b2_maxTranslation = 2.0`) speed-of-light barrier toward 10 s | help-glitch / any% | Audit complete (10 s proven impossible; 3 new glitches found — see `docs/findings.md`) | Antigravity (done) |
 | 2D Vertical-Clamp Propulsion + Hurdle-Sandwich FTL search (sub-18 s / sub-17 s) | help-glitch | Whip head vertically (`headV ≈ (-2, ±50)`) to break 5.34 m/s toward 5.66 m/s, and sandwich `hurdleTop` after 50 m for `> 6.0 m/s` equalized-mass FTL | Antigravity (`approach/sub10-physics`) |

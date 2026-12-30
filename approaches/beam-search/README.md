@@ -19,6 +19,8 @@ python3 approaches/beam-search/extend.py --out work/x --init 'work/a/*.txt' 'wor
 The 19.233 s run came from about four hours of this on two cores. `seeds/glitch` and `seeds/running` hold runs from
 along the way. Some stop short of a finish or end on the wrong foot; they are still useful as material.
 
+`nopause.py` searches the full 100 m without pausing, from an R start.
+
 ## Options of `build/search`
 
 Give them as `key=value`. Defaults are in `search.cpp`.
@@ -35,4 +37,5 @@ Give them as `key=value`. Defaults are in `search.cpp`.
 | `yw`, `lean`, `a0`, `tw`, `tz`, `slack` | penalties: sinking, leaning away from `a0`, torque away from `tz` by more than `slack` |
 | `bal`, `tfc` | bonus for being airborne, longest flight counted |
 | `from`, `at` | continue this run from this step |
-| `pre`, `goal`, `tb`, `tmax`, `seed`, `out` | intro ticks, target position (1000 = finish), time budget in seconds, step limit, random seed, output file |
+| `keys` | the only key codes allowed: `keys=0` is no keys, `keys=01` is Q alone |
+| `pre`, `goal`, `tb`, `tmax`, `seed`, `out` | intro ticks (-1 = start with R), target position (1000 = finish, negative = backwards), time budget in seconds, step limit, random seed, output file |

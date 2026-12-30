@@ -8,9 +8,16 @@ the unmodified game with ordinary key presses and clicks.
 | [Jump-fall, wins at about 98 m](runs/jump-fall) | **18.567 s** | 30 hours |
 | [Help-screen glitch](runs/help-glitch) | **18.767 s** | 30 hours (fast-forwarded in the replay) |
 | [Short pauses, 10 minutes at most](runs/short-pause) | **35.967 s** | 3.8 minutes |
-| [No pausing](runs/no-pause) | **38.600 s** | none |
+| [No pausing](runs/no-pause) | **38.400 s** | none |
+| [Mouse only, no keys pressed](runs/mouse-only) | **29.767 s** | 6 hours |
+| [100 m backwards](runs/backwards-100m) | **26.533 s** | 7 hours |
 
-All four finished in the real game on 2026-12-29. Full table: [runs/README.md](runs/README.md).
+| Sprint | With the glitch | No pausing |
+|---|---|---|
+| 10 m | [**2.967 s**](runs/10m) ([3.133 s](runs/mouse-only-10m) without R) | [**6.900 s**](runs/10m-no-pause) |
+| -3 m | [**1.333 s**](runs/minus-3m) | [**3.500 s**](runs/minus-3m-no-pause) |
+
+Sprints end when his torso reaches the mark. Which of these finished in the real game: [runs/README.md](runs/README.md).
 [A drawing of the 19.233 s run](media/help-glitch-19.233-render.mp4) (simulated poses, not game footage).
 
 **The glitch:** the "?" help button freezes the clock and the physics, but the game keeps adding torque to the runner's
@@ -58,7 +65,7 @@ worked on separately.
 
 ## Adding a run
 
-1. `build/check run.txt` must end in `LANDED`.
+1. `build/check run.txt` must end in `LANDED` (or `REACHED`, with `QWOP_GOAL` set, for a distance category in `tools/runfile.py`).
 2. Save it as `runs/<category>/<seconds>.txt`, with a `.json` beside it holding `approach`, `by` and `verified`.
 3. Run `make leaderboard players`, then `make test`.
 4. Play it in the real game. Until it finishes there, `verified` stays `not yet`. Then set `verified` and `verified_run`

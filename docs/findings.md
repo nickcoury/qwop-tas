@@ -34,6 +34,34 @@ What was tried, what it gave, and what to skip. Newest last. Please add failures
   came from them.
 - With small pauses (under 4 minutes in total) he runs upright: 35.967 s. That search was still improving when it stopped.
 
+## Mouse only: no keys at all
+
+The help-screen glitch needs no Q, W, O or P. Opening and closing the "?" screen releases enough head torque to carry him:
+10 m in 3.133 s and the full 100 m in 29.767 s, with every step played as "no keys". The two inputs are clicking the "?"
+button and clicking to close it. Search: `build/search keys=0 pp=.7 nmax=12000`.
+
+## Running backwards, and over the wall
+
+- A static box stands behind the start: x -4.6 m to -3.4 m, its top about 1.6 body lengths up. It looks like the end of the
+  world, and without a big jump the score cannot go much below -3 m.
+- With the glitch he can throw himself over it. The track tiles keep following him on the other side, so he can land and
+  carry on: 100 m backwards in 26.533 s. We know of no lower limit on the score.
+- While his torso is higher than y = -5 the camera stops following sideways, and with it the track tiles.
+
+## Starting with R
+
+- R rebuilds the runner but not the collision tree, so contacts are listed in another order than on a fresh page, and
+  collision proxies get new numbers. For contacts with the hurdle top that swaps which body comes first. Runs found for one
+  start do not work from the other. Run files mark an R start with `pre = -1`.
+- Only one R pressed after "click to begin" is modelled. The next R renumbers the proxies again.
+
+## Chaos test of the real engine
+
+Random keys, random help-screen openings and random torque of up to 1e15 on the head (added directly, as a diagnostic, far
+beyond what waiting can build up) over 4,000 episodes and 460,000 physics steps. No NaN, no exception, no tunnelling through the
+track, no lost body, no slip between timer and physics while he is up. Fastest centre-of-mass step: 1.79 units standing,
+2.99 after a fall.
+
 ## Dead ends
 
 - **Squeezing the hurdle from states he can reach.** Starting from 5,322 states near the hurdle in real runs, with legal torques

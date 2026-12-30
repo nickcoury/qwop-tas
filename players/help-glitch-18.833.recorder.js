@@ -75,7 +75,7 @@ c4b2b5b3b4 0c82b420c3 514c060381 b2h50b5042 50b25b4c80 c24b82c076 b03d8748b2 c81
   const held = {}, C = { q: 81, w: 87, o: 79, p: 80 }, press = a => { for (const k of 'qwop') { const on = a.includes(k); if (!!held[k] !== on) { held[k] = on; d.dispatchEvent(new w.KeyboardEvent(on ? 'keydown' : 'keyup', { key: k, code: 'Key' + k.toUpperCase(), keyCode: C[k], which: C[k], bubbles: true, cancelable: true })); } } };
   const x = () => G.torso._components.get('physicsBody').getPosition().x / 10, click = (X, Y) => { for (const t of ['mousedown', 'mouseup']) c.dispatchEvent(new w.MouseEvent(t, { clientX: X, clientY: Y, button: 0, bubbles: true, cancelable: true })); };
   const mc = new MessageChannel(); let wake; mc.port1.onmessage = () => wake(); const breathe = () => new Promise(r => { wake = r; mc.port2.postMessage(0); });
-  const hb = G.head._components.get('physicsBody').body; let last = performance.now();
+  let hb = G.head._components.get('physicsBody').body; let last = performance.now();
   // Wind up on the intro screen, then hold the first keys, click "begin", and (if the run pauses before its first step) open help before any tick passes.
   for (let n = 0, y = performance.now(); (n = Math.round(-head() / tick)) < PRE;) { if (PRE - n > 24) T.frame += 14; T.adv(1); if (performance.now() - y > 200) { hud.textContent = `intro screen: tick ${n} / ${PRE}`; await breathe(); y = performance.now(); } }
   shot('intro screen'); cut.add(30); full.add(30);
@@ -83,6 +83,7 @@ c4b2b5b3b4 0c82b420c3 514c060381 b2h50b5042 50b25b4c80 c24b82c076 b03d8748b2 c81
     click(320, 285); T.adv(40); press(KEYS[+seq[0]]);
     for (const t of ['keydown', 'keyup']) d.dispatchEvent(new w.KeyboardEvent(t, { key: 'r', code: 'KeyR', keyCode: 82, which: 82, bubbles: true, cancelable: true }));
   } else { press(KEYS[+seq[0]]); click(320, 285); }
+  hb = G.head._components.get('physicsBody').body; // R makes new bodies
   const there = () => GOAL && Math.round(G.scoreTime * 30) > 0 && (GOAL > 0 ? x() >= GOAL : x() <= GOAL);
   let lu = -1, down = ''; const over = async () => { while (cut.enc.encodeQueueSize + full.enc.encodeQueueSize > 20) await sleep(10); };
   while (!G.gameEnded && !there()) { const u = Math.round(G.scoreTime * 30);

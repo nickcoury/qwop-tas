@@ -53,13 +53,14 @@ b82d0b85c2 b38c52b52c 5845b1682b 321e`;
   const x = () => G.torso._components.get('physicsBody').getPosition().x / 10, click = (X, Y) => { for (const t of ['mousedown', 'mouseup']) c.dispatchEvent(new w.MouseEvent(t, { clientX: X, clientY: Y, button: 0, bubbles: true, cancelable: true })); };
   const mc = new MessageChannel(); let wake; mc.port1.onmessage = () => wake(); const breathe = () => new Promise(r => { wake = r; mc.port2.postMessage(0); });
   const frame = () => document.hidden ? breathe() : Promise.race([new Promise(requestAnimationFrame), new Promise(r => setTimeout(r, 200))]); // keeps going in a background tab
-  const hb = G.head._components.get('physicsBody').body; let last = performance.now(), acc = 0, done = -1;
+  let hb = G.head._components.get('physicsBody').body; let last = performance.now(), acc = 0, done = -1;
   // Wind up on the intro screen, then hold the first keys, click "begin", and (if the run pauses before its first step) open help before any tick passes.
   for (let n = 0, y = performance.now(); (n = Math.round(-head() / tick)) < PRE;) { if (PRE - n > 24) T.frame += 14; T.adv(1); if (performance.now() - y > 200) { hud.textContent = `intro screen: tick ${n} / ${PRE}`; await breathe(); y = performance.now(); } }
   if (PRE < 0) { // from a restart: begin, stand for a few ticks, hold the first keys, press R
     click(320, 285); T.adv(40); press(KEYS[+seq[0]]);
     for (const t of ['keydown', 'keyup']) d.dispatchEvent(new w.KeyboardEvent(t, { key: 'r', code: 'KeyR', keyCode: 82, which: 82, bubbles: true, cancelable: true }));
   } else { press(KEYS[+seq[0]]); click(320, 285); }
+  hb = G.head._components.get('physicsBody').body; // R makes new bodies
   const there = () => GOAL && Math.round(G.scoreTime * 30) > 0 && (GOAL > 0 ? x() >= GOAL : x() <= GOAL);
   while (!G.gameEnded && !there() && T.frame < 1e9) { await frame(); const n = performance.now(); acc = Math.min(acc + (n - last) * SPEED, 100); last = n;
     while (acc >= 1000 / 60 && !G.gameEnded && !there()) { acc -= 1000 / 60; const u = Math.round(G.scoreTime * 30); press(KEYS[+(seq[u] || 0)]);
