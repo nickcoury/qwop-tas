@@ -44,7 +44,7 @@ Times are the in-game timer (steps / 30). "Paused" is real time the help screen 
 
 | Time | Steps | Paused | Real game | Approach | By | File |
 |---|---|---|---|---|---|---|
-| **21.033 s** | 631 | 31.3 h | not yet | beam-search | Claude, for Nick Coury | [21.033.txt](longest-win/21.033.txt) |
+| **21.033 s** | 631 | 31.3 h | yes, 2026-12-29 | beam-search | Claude, for Nick Coury | [21.033.txt](longest-win/21.033.txt) |
 
 ## minus-3m
 
@@ -108,4 +108,4 @@ Times are the in-game timer (steps / 30). "Paused" is real time the help screen 
 
 | Time | Steps | Paused | Real game | Approach | By | File |
 |---|---|---|---|---|---|---|
-| **35.833 s** | 1075 | 4.5 min | not yet | beam-search | Claude, for Nick Coury | [35.833.txt](short-pause-jump-fall/35.833.txt) |
+| **35.833 s** | 1075 | 4.5 min | yes, 2026-12-29 | beam-search | Claude, for Nick Coury | [35.833.txt](short-pause-jump-fall/35.833.txt) |
