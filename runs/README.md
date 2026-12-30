@@ -74,7 +74,7 @@ Times are the in-game timer (steps / 30). "Paused" is real time the help screen 
 
 | Time | Steps | Paused | Real game | Approach | By | File |
 |---|---|---|---|---|---|---|
-| **29.467 s** | 884 | 9.4 h | not yet | beam-search | Claude, for Nick Coury | [29.467.txt](mouse-only-jump-fall/29.467.txt) |
+| **29.467 s** | 884 | 9.4 h | yes, 2026-12-29 | beam-search | Claude, for Nick Coury | [29.467.txt](mouse-only-jump-fall/29.467.txt) |
 
 ## negative-win
 
@@ -82,7 +82,7 @@ Times are the in-game timer (steps / 30). "Paused" is real time the help screen 
 |---|---|---|---|---|---|---|
 | **45.633 s** | 1369 | 54.0 h | yes, 2026-12-29 | beam-search | Claude, for Nick Coury | [45.633.txt](negative-win/45.633.txt) |
 | **45.667 s** | 1370 | 54.0 h | yes, 2026-12-29 | beam-search | Claude, for Nick Coury | [45.667.txt](negative-win/45.667.txt) |
-| **48.133 s** | 1444 | 57.1 h | not yet | beam-search | Claude, for Nick Coury | [48.133.txt](negative-win/48.133.txt) |
+| **48.133 s** | 1444 | 57.1 h | yes, 2026-12-29 | beam-search | Claude, for Nick Coury | [48.133.txt](negative-win/48.133.txt) |
 
 ## no-pause
 
@@ -96,10 +96,16 @@ Times are the in-game timer (steps / 30). "Paused" is real time the help screen 
 
 | Time | Steps | Paused | Real game | Approach | By | File |
 |---|---|---|---|---|---|---|
-| **38.200 s** | 1146 | none | not yet | beam-search | Claude, for Nick Coury | [38.200.txt](no-pause-jump-fall/38.200.txt) |
+| **38.200 s** | 1146 | none | yes, 2026-12-29 | beam-search | Claude, for Nick Coury | [38.200.txt](no-pause-jump-fall/38.200.txt) |
 
 ## short-pause
 
 | Time | Steps | Paused | Real game | Approach | By | File |
 |---|---|---|---|---|---|---|
 | **35.967 s** | 1079 | 3.8 min | yes, 2026-12-29 | beam-search | Claude, for Nick Coury | [35.967.txt](short-pause/35.967.txt) |
+
+## short-pause-jump-fall
+
+| Time | Steps | Paused | Real game | Approach | By | File |
+|---|---|---|---|---|---|---|
+| **35.833 s** | 1075 | 4.5 min | not yet | beam-search | Claude, for Nick Coury | [35.833.txt](short-pause-jump-fall/35.833.txt) |

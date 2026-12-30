@@ -7,11 +7,12 @@ the unmodified game with ordinary key presses and clicks.
 |---|---|---|
 | [Jump-fall, wins at about 98 m](runs/jump-fall) | **18.567 s** | 30 hours |
 | [Help-screen glitch](runs/help-glitch) | **18.767 s** | 30 hours (fast-forwarded in the replay) |
-| [Short pauses, 10 minutes at most](runs/short-pause) | **35.967 s** | 3.8 minutes |
-| [No pausing](runs/no-pause) | **38.400 s** | none |
-| [Mouse only, no keys pressed](runs/mouse-only) | **29.767 s** | 6 hours |
+| [Short pauses, 10 minutes at most](runs/short-pause) | **35.967 s** ([35.833 s](runs/short-pause-jump-fall) with the 98.9 m ending) | 3.8 minutes |
+| [No pausing](runs/no-pause) | **38.400 s** ([38.200 s](runs/no-pause-jump-fall) with the 98.9 m ending) | none |
+| [Mouse only, no keys pressed](runs/mouse-only) | **29.767 s** ([29.467 s](runs/mouse-only-jump-fall) with the 98.9 m ending) | 6 hours |
 | [100 m backwards](runs/backwards-100m), over the wall and off the edge of the world | **46.500 s** | 7 hours |
-| [Win behind the start line](runs/negative-win): touch 98.9 m, go back, fall, still win. Score: -1.3 m | **45.667 s** | 54 hours |
+| [Lowest winning score](runs/negative-win): touch 98.9 m, go back over the wall, fall on the last of the track | **-8.0 m** in 48.133 s | 58 hours |
+| [Highest winning score](runs/longest-win): fly on to the far end of the track | **110.4 m** in 21.033 s | 30 hours |
 
 | Sprint | With the glitch | No pausing |
 |---|---|---|

@@ -20,6 +20,8 @@ Found by observing the game and confirmed by replaying runs in it. One physics u
   Confirmed against the real game on 2026-12-29: the threshold is exactly 989.0, at the same contact point as the 1000.0
   rule. The simulator accepts it only with `QWOP_FINISH=any`, so ordinary searches cannot drift into it.
 - That state never expires. After one left-foot landing past 98.9 m, a fall anywhere on the track wins, even behind the start.
+- The track runs from x = -80 to x = 1104 (-8.0 m to 110.4 m), because the camera stops at both ends and the tiles follow it. That is also
+  the range of winning scores.
 - If the foot lands before the head hits in the same step, it still counts as a finish.
 
 ## The help-screen glitch
