@@ -19,6 +19,7 @@ Found by observing the game and confirmed by replaying runs in it. One physics u
   arm then touches the track, the game shows the same NATIONAL HERO screen, with the distance reached (for example 97.5 m).
   Confirmed against the real game on 2026-12-29: the threshold is exactly 989.0, at the same contact point as the 1000.0
   rule. The simulator accepts it only with `QWOP_FINISH=any`, so ordinary searches cannot drift into it.
+- That state never expires. After one left-foot landing past 98.9 m, a fall anywhere on the track wins, even behind the start.
 - If the foot lands before the head hits in the same step, it still counts as a finish.
 
 ## The help-screen glitch

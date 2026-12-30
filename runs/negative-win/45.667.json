@@ -1,5 +1,7 @@
 {
   "approach": "beam-search",
   "by": "Claude, for Nick Coury",
-  "verified": "not yet"
+  "verified": "yes, 2026-12-29",
+  "verified_run": "a4e764227123",
+  "note": "The win screen says -1.3 metres: the arm lands flat, so the contact has two points"
 }

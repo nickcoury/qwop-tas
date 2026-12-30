@@ -11,6 +11,7 @@ the unmodified game with ordinary key presses and clicks.
 | [No pausing](runs/no-pause) | **38.400 s** | none |
 | [Mouse only, no keys pressed](runs/mouse-only) | **29.767 s** | 6 hours |
 | [100 m backwards](runs/backwards-100m), over the wall and off the edge of the world | **46.500 s** | 7 hours |
+| [Win behind the start line](runs/negative-win): touch 98.9 m, go back, fall, still win. Score: -1.3 m | **45.667 s** | 54 hours |
 
 | Sprint | With the glitch | No pausing |
 |---|---|---|
