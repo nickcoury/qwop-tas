@@ -64,6 +64,12 @@ Times are the in-game timer (steps / 30). "Paused" is real time the help screen 
 |---|---|---|---|---|---|---|
 | **3.133 s** | 94 | 2.5 h | yes, 2026-12-29 | beam-search | Claude, for Nick Coury | [3.133.txt](mouse-only-10m/3.133.txt) |
 
+## negative-win
+
+| Time | Steps | Paused | Real game | Approach | By | File |
+|---|---|---|---|---|---|---|
+| **45.633 s** | 1369 | 54.0 h | not yet | beam-search | Claude, for Nick Coury | [45.633.txt](negative-win/45.633.txt) |
+
 ## no-pause
 
 | Time | Steps | Paused | Real game | Approach | By | File |

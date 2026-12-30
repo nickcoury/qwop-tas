@@ -410,7 +410,7 @@ int main(int c, char** v) {
           if (P[l]) {
             steps++;
             World& w = bw[l];
-            if (w.fallen || !(fabs(w.b[TORSO].c.x) < 1e5)) {
+            if (w.fallen || (dir < 0 && w.landed) || !(fabs(w.b[TORSO].c.x) < 1e5)) {  // going back: winning at 100 m ends the trip
               P[l] = 0;
               continue;
             }
