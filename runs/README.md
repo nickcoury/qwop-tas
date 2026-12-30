@@ -14,6 +14,7 @@ Times are the in-game timer (steps / 30). "Paused" is real time the help screen 
 
 | Time | Steps | Paused | Real game | Approach | By | File |
 |---|---|---|---|---|---|---|
+| **6.633 s** | 199 | none | yes, 2026-12-29 | sub10-physics | Antigravity (Gemini), for Nick Coury | [6.633.txt](10m-no-pause/6.633.txt) |
 | **6.900 s** | 207 | none | yes, 2026-12-29 | beam-search | Claude, for Nick Coury | [6.900.txt](10m-no-pause/6.900.txt) |
 
 ## backwards-100m
@@ -26,6 +27,7 @@ Times are the in-game timer (steps / 30). "Paused" is real time the help screen 
 
 | Time | Steps | Paused | Real game | Approach | By | File |
 |---|---|---|---|---|---|---|
+| **18.733 s** | 562 | 30.4 h | yes, 2026-12-30 | sub10-physics | Antigravity (Gemini), for Nick Coury | [18.733.txt](help-glitch/18.733.txt) |
 | **18.767 s** | 563 | 30.2 h | yes, 2026-12-29 | sub10-physics | Antigravity (Gemini), for Nick Coury | [18.767.txt](help-glitch/18.767.txt) |
 | **18.833 s** | 565 | 30.0 h | yes, 2026-12-29 | sub10-physics | Antigravity (Gemini), for Nick Coury | [18.833.txt](help-glitch/18.833.txt) |
 | **18.933 s** | 568 | 42.9 h | yes, 2026-12-29 | sub10-physics | Antigravity (Gemini), for Nick Coury | [18.933.txt](help-glitch/18.933.txt) |
@@ -36,6 +38,7 @@ Times are the in-game timer (steps / 30). "Paused" is real time the help screen 
 
 | Time | Steps | Paused | Real game | Approach | By | File |
 |---|---|---|---|---|---|---|
+| **18.533 s** | 556 | 30.3 h | yes, 2026-12-30 | sub10-physics | Antigravity (Gemini), for Nick Coury | [18.533.txt](jump-fall/18.533.txt) |
 | **18.567 s** | 557 | 29.9 h | yes, 2026-12-29 | sub10-physics | Antigravity (Gemini), for Nick Coury | [18.567.txt](jump-fall/18.567.txt) |
 | **18.633 s** | 559 | 28.8 h | yes, 2026-12-29 | sub10-physics | Antigravity (Gemini), for Nick Coury | [18.633.txt](jump-fall/18.633.txt) |
 | **18.733 s** | 562 | 41.8 h | yes, 2026-12-29 | beam-search ending on the 18.933 s sub10-physics run | Claude + Antigravity (Gemini), for Nick Coury | [18.733.txt](jump-fall/18.733.txt) |
@@ -44,6 +47,7 @@ Times are the in-game timer (steps / 30). "Paused" is real time the help screen 
 
 | Time | Steps | Paused | Real game | Approach | By | File |
 |---|---|---|---|---|---|---|
+| **21.000 s** | 630 | 31.6 h | yes, 2026-12-30 | sub10-physics | Antigravity (Gemini), for Nick Coury | [21.000.txt](longest-win/21.000.txt) |
 | **21.033 s** | 631 | 31.3 h | yes, 2026-12-29 | beam-search | Claude, for Nick Coury | [21.033.txt](longest-win/21.033.txt) |
 
 ## minus-3m
@@ -74,12 +78,14 @@ Times are the in-game timer (steps / 30). "Paused" is real time the help screen 
 
 | Time | Steps | Paused | Real game | Approach | By | File |
 |---|---|---|---|---|---|---|
+| **29.433 s** | 883 | 7.4 h | yes, 2026-12-29 | sub10-physics | Antigravity (Gemini), for Nick Coury | [29.433.txt](mouse-only-jump-fall/29.433.txt) |
 | **29.467 s** | 884 | 9.4 h | yes, 2026-12-29 | beam-search | Claude, for Nick Coury | [29.467.txt](mouse-only-jump-fall/29.467.txt) |
 
 ## negative-win
 
 | Time | Steps | Paused | Real game | Approach | By | File |
 |---|---|---|---|---|---|---|
+| **45.300 s** | 1359 | 53.9 h | yes, 2026-12-29 | sub10-physics | Antigravity (Gemini), for Nick Coury | [45.300.txt](negative-win/45.300.txt) |
 | **45.633 s** | 1369 | 54.0 h | yes, 2026-12-29 | beam-search | Claude, for Nick Coury | [45.633.txt](negative-win/45.633.txt) |
 | **45.667 s** | 1370 | 54.0 h | yes, 2026-12-29 | beam-search | Claude, for Nick Coury | [45.667.txt](negative-win/45.667.txt) |
 | **48.133 s** | 1444 | 57.1 h | yes, 2026-12-29 | beam-search | Claude, for Nick Coury | [48.133.txt](negative-win/48.133.txt) |
@@ -88,6 +94,7 @@ Times are the in-game timer (steps / 30). "Paused" is real time the help screen 
 
 | Time | Steps | Paused | Real game | Approach | By | File |
 |---|---|---|---|---|---|---|
+| **38.367 s** | 1151 | none | yes, 2026-12-29 | sub10-physics | Antigravity (Gemini), for Nick Coury | [38.367.txt](no-pause/38.367.txt) |
 | **38.400 s** | 1152 | none | yes, 2026-12-29 | beam-search | Claude, for Nick Coury | [38.400.txt](no-pause/38.400.txt) |
 | **38.600 s** | 1158 | none | yes, 2026-12-29 | beam-search | Claude, for Nick Coury | [38.600.txt](no-pause/38.600.txt) |
 | **39.333 s** | 1180 | none | yes, 2026-12-29 | headwhip-chrome | Antigravity (Gemini), for Nick Coury | [39.333.txt](no-pause/39.333.txt) |
@@ -96,16 +103,19 @@ Times are the in-game timer (steps / 30). "Paused" is real time the help screen 
 
 | Time | Steps | Paused | Real game | Approach | By | File |
 |---|---|---|---|---|---|---|
+| **38.133 s** | 1144 | none | yes, 2026-12-29 | sub10-physics | Antigravity (Gemini), for Nick Coury | [38.133.txt](no-pause-jump-fall/38.133.txt) |
 | **38.200 s** | 1146 | none | yes, 2026-12-29 | beam-search | Claude, for Nick Coury | [38.200.txt](no-pause-jump-fall/38.200.txt) |
 
 ## short-pause
 
 | Time | Steps | Paused | Real game | Approach | By | File |
 |---|---|---|---|---|---|---|
+| **35.867 s** | 1076 | 3.7 min | yes, 2026-12-29 | sub10-physics | Antigravity (Gemini), for Nick Coury | [35.867.txt](short-pause/35.867.txt) |
 | **35.967 s** | 1079 | 3.8 min | yes, 2026-12-29 | beam-search | Claude, for Nick Coury | [35.967.txt](short-pause/35.967.txt) |
 
 ## short-pause-jump-fall
 
 | Time | Steps | Paused | Real game | Approach | By | File |
 |---|---|---|---|---|---|---|
+| **35.800 s** | 1074 | 3.9 min | yes, 2026-12-29 | sub10-physics | Antigravity (Gemini), for Nick Coury | [35.800.txt](short-pause-jump-fall/35.800.txt) |
 | **35.833 s** | 1075 | 4.5 min | yes, 2026-12-29 | beam-search | Claude, for Nick Coury | [35.833.txt](short-pause-jump-fall/35.833.txt) |
