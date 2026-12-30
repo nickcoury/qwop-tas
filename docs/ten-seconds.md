@@ -24,7 +24,7 @@ hundreds of states in real runs (the hurdle and track seams included) with torqu
 - Most travel from it in one step: 0.48 units, once. Over 8 steps: 0.68 in total. Over 60 steps: 0.91.
 - In the 19.233 s run it adds up to roughly zero.
 - Allowing torque signs that the help screen cannot produce did not help.
-- Tile-seam NO-CCD diving (`NRM[1] = (+1, 0)`) is provably bounded by `<= sqrt(2) = 1.414` units/step over any 2-step dive + seam ejection.
+- Tile-seam NO-CCD diving (`NRM[1] = (+1, 0)`) with fixed orientation is bounded by `<= sqrt(2) = 1.414` units/step; rotating `RCALF` (`2.50 x 0.75`) `-90° -> +90°` breaks that bound to `2.14` units/step (1-step) and `2.03` units/step (2-step sustained open-track COM FTL), but pitch recovery drops 3–4 step averages to `1.76 -> 1.51` units/step.
 - Flipping `hurdleTop` upside-down (`HBASE` in sky, zero track drag) yields `2.06` units/step over 25 zero-input steps from `Vx = 49.5`, but `0 / 1,300,000` trials survived a propulsion whip with the `9.86 kg` hurdle captured across `50 -> 98.9 m`.
 
 ## Separating the timer from the physics
