@@ -17,7 +17,8 @@ the unmodified game with ordinary key presses and clicks.
 | 10 m | [**2.967 s**](runs/10m) ([3.133 s](runs/mouse-only-10m) without R) | [**6.900 s**](runs/10m-no-pause) |
 | -3 m | [**1.333 s**](runs/minus-3m) | [**3.500 s**](runs/minus-3m-no-pause) |
 
-Sprints end when his torso reaches the mark. Which of these finished in the real game: [runs/README.md](runs/README.md).
+Sprints end when his torso reaches the mark. All of these finished in the real game on 2026-12-29. Full table:
+[runs/README.md](runs/README.md).
 [A drawing of the 19.233 s run](media/help-glitch-19.233-render.mp4) (simulated poses, not game footage).
 
 **The glitch:** the "?" help button freezes the clock and the physics, but the game keeps adding torque to the runner's

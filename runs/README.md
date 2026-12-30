@@ -20,7 +20,7 @@ Times are the in-game timer (steps / 30). "Paused" is real time the help screen 
 
 | Time | Steps | Paused | Real game | Approach | By | File |
 |---|---|---|---|---|---|---|
-| **46.500 s** | 1395 | 6.8 h | not yet | beam-search | Claude, for Nick Coury | [46.500.txt](backwards-100m/46.500.txt) |
+| **46.500 s** | 1395 | 6.8 h | yes, 2026-12-29 | beam-search | Claude, for Nick Coury | [46.500.txt](backwards-100m/46.500.txt) |
 
 ## help-glitch
 
