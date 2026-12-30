@@ -1,4 +1,5 @@
 // Shorten the end of a jump-fall run: evolve the last steps so that the left foot reaches 98.9 m, and a limb lands, sooner.
+// LUNGE_NOPAUSE=1 uses no pauses, LUNGE_NOKEYS=1 no keys.
 // usage: QWOP_FINISH=any finish_lunge run.txt back seconds seed out.txt
 #include "seq.h"
 #include <chrono>
@@ -73,6 +74,7 @@ int main(int c, char** v) {
   long n = 0, imp = 0;
   auto t0 = std::chrono::steady_clock::now();
   auto el = [&] { return std::chrono::duration<double>(std::chrono::steady_clock::now() - t0).count(); };
+  const bool noPause = getenv("LUNGE_NOPAUSE"), noKeys = getenv("LUNGE_NOKEYS");
   double temp = .5;
   while (el() < secs) {
     n++;
@@ -90,6 +92,10 @@ int main(int c, char** v) {
         m[i].n = u() < .5 ? 0 : (long)exp(u() * 11.5);
       else if (i + 1 < (int)m.size())
         std::swap(m[i].n, m[i + 1].n);
+    }
+    for (auto& z : m) {
+      if (noPause) z.n = 0;
+      if (noKeys) z.a = 0;
     }
     double f = run(m, d);
     if (f >= fc || u() < exp((f - fc) / temp)) cur = m, fc = f;

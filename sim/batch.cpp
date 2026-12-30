@@ -176,7 +176,7 @@ void step8(World** W, const int* act) {
       j[7].lo = -1.5;
       j[7].hi = .5;
     }
-    if (b[TORSO].c.y >= -5 && b[TORSO].c.x > 14 + 32.0 * z.base) shift(z);
+    if (z.base < 33 && b[TORSO].c.y >= -5 && b[TORSO].c.x > 14 + 32.0 * z.base) shift(z);
     if (z.base > -1 && b[TORSO].c.y >= -5 && b[TORSO].c.x < 14 + 32.0 * (z.base - 1)) shift(z, -1);
     b[HEAD].tq += -4 * (b[HEAD].a + .2);
     int n = 0, tc[MAXC], nt = 0;

@@ -40,6 +40,12 @@ Times are the in-game timer (steps / 30). "Paused" is real time the help screen 
 | **18.633 s** | 559 | 28.8 h | yes, 2026-12-29 | sub10-physics | Antigravity (Gemini), for Nick Coury | [18.633.txt](jump-fall/18.633.txt) |
 | **18.733 s** | 562 | 41.8 h | yes, 2026-12-29 | beam-search ending on the 18.933 s sub10-physics run | Claude + Antigravity (Gemini), for Nick Coury | [18.733.txt](jump-fall/18.733.txt) |
 
+## longest-win
+
+| Time | Steps | Paused | Real game | Approach | By | File |
+|---|---|---|---|---|---|---|
+| **21.033 s** | 631 | 31.3 h | not yet | beam-search | Claude, for Nick Coury | [21.033.txt](longest-win/21.033.txt) |
+
 ## minus-3m
 
 | Time | Steps | Paused | Real game | Approach | By | File |
@@ -64,12 +70,19 @@ Times are the in-game timer (steps / 30). "Paused" is real time the help screen 
 |---|---|---|---|---|---|---|
 | **3.133 s** | 94 | 2.5 h | yes, 2026-12-29 | beam-search | Claude, for Nick Coury | [3.133.txt](mouse-only-10m/3.133.txt) |
 
+## mouse-only-jump-fall
+
+| Time | Steps | Paused | Real game | Approach | By | File |
+|---|---|---|---|---|---|---|
+| **29.467 s** | 884 | 9.4 h | not yet | beam-search | Claude, for Nick Coury | [29.467.txt](mouse-only-jump-fall/29.467.txt) |
+
 ## negative-win
 
 | Time | Steps | Paused | Real game | Approach | By | File |
 |---|---|---|---|---|---|---|
 | **45.633 s** | 1369 | 54.0 h | yes, 2026-12-29 | beam-search | Claude, for Nick Coury | [45.633.txt](negative-win/45.633.txt) |
 | **45.667 s** | 1370 | 54.0 h | yes, 2026-12-29 | beam-search | Claude, for Nick Coury | [45.667.txt](negative-win/45.667.txt) |
+| **48.133 s** | 1444 | 57.1 h | not yet | beam-search | Claude, for Nick Coury | [48.133.txt](negative-win/48.133.txt) |
 
 ## no-pause
 
@@ -78,6 +91,12 @@ Times are the in-game timer (steps / 30). "Paused" is real time the help screen 
 | **38.400 s** | 1152 | none | yes, 2026-12-29 | beam-search | Claude, for Nick Coury | [38.400.txt](no-pause/38.400.txt) |
 | **38.600 s** | 1158 | none | yes, 2026-12-29 | beam-search | Claude, for Nick Coury | [38.600.txt](no-pause/38.600.txt) |
 | **39.333 s** | 1180 | none | yes, 2026-12-29 | headwhip-chrome | Antigravity (Gemini), for Nick Coury | [39.333.txt](no-pause/39.333.txt) |
+
+## no-pause-jump-fall
+
+| Time | Steps | Paused | Real game | Approach | By | File |
+|---|---|---|---|---|---|---|
+| **38.200 s** | 1146 | none | not yet | beam-search | Claude, for Nick Coury | [38.200.txt](no-pause-jump-fall/38.200.txt) |
 
 ## short-pause
 

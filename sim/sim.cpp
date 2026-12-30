@@ -444,7 +444,7 @@ void World::step(int act) {
   }
   const bool cam =
       b[TORSO].c.y >= -5;  // the camera, and with it the track, stops following while he is higher than this
-  if (!NOSH && cam && b[TORSO].c.x > 14 + 32.0 * base) shift(*this);
+  if (!NOSH && cam && base < 33 && b[TORSO].c.x > 14 + 32.0 * base) shift(*this);  // the camera also stops near 104.7 m: no track right of x = 1104
   if (!NOSH && cam && base > -1 && b[TORSO].c.x < 14 + 32.0 * (base - 1))
     shift(*this, -1);  // the camera stops at the wall, so there is no track left of x = -80
   b[HEAD].tq += -4 * (b[HEAD].a + .2);
