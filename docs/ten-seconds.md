@@ -9,7 +9,7 @@ need 3.3 units per step. The engine allows 2.
 | Needed for 10 s | 3.29 | 10.0 s |
 | Engine cap, reached at once and held | 2.00 | 16.5 s |
 | Best single step in 13 million attempts | 1.83 | 18.0 s if held throughout |
-| Average cruise of the 19.233 s run | 1.75 | |
+| Average cruise of the 19.233 s / 18.567 s runs | 1.75 / 1.805 | Multi-cycle neck-cocking ceiling ~1.805 (5.42 m/s) |
 
 The 98.9 m jump-fall finish saves about 11 units, which moves the 2.00 row to about 16.3 s.
 
@@ -24,6 +24,8 @@ hundreds of states in real runs (the hurdle and track seams included) with torqu
 - Most travel from it in one step: 0.48 units, once. Over 8 steps: 0.68 in total. Over 60 steps: 0.91.
 - In the 19.233 s run it adds up to roughly zero.
 - Allowing torque signs that the help screen cannot produce did not help.
+- Tile-seam NO-CCD diving (`NRM[1] = (+1, 0)`) is provably bounded by `<= sqrt(2) = 1.414` units/step over any 2-step dive + seam ejection.
+- Flipping `hurdleTop` upside-down (`HBASE` in sky, zero track drag) yields `2.06` units/step over 25 zero-input steps from `Vx = 49.5`, but `0 / 1,300,000` trials survived a propulsion whip with the `9.86 kg` hurdle captured across `50 -> 98.9 m`.
 
 ## Separating the timer from the physics
 
